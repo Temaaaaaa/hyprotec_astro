@@ -1,0 +1,47 @@
+@use '../../styles/helpers' as *;
+
+.page-navigation {
+  border-bottom: rem(1) solid color-mix(in srgb, var(--color-dark-900) 12%, transparent);
+  background: var(--color-surface);
+
+  &__scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  &__list {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    align-items: stretch;
+    justify-content: center;
+    gap: fluid(26, 14);
+
+    a {
+      display: inline-flex;
+      min-height: rem(56);
+      padding-inline: rem(4);
+      align-items: center;
+      color: var(--color-text);
+      font-size: fluid(17, 15);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+
+      @include hover {
+        color: var(--color-accent);
+      }
+
+      &:focus-visible {
+        outline-color: var(--color-accent);
+      }
+    }
+  }
+
+  @include mobile {
+    &__list {
+      justify-content: flex-start;
+    }
+  }
+}

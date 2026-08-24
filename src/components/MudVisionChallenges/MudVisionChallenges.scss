@@ -1,0 +1,133 @@
+@use '../../styles/helpers' as *;
+
+.mud-challenges {
+  padding-block: fluid(108, 64);
+  background: var(--color-surface);
+
+  &__list {
+    margin-top: fluid(52, 30);
+  }
+
+  &__item {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(rem(112), 0.18fr) minmax(rem(300), 0.75fr) minmax(0, 1.07fr);
+    gap: fluid(56, 24);
+    align-items: center;
+    min-height: fluid(210, 170);
+    padding: fluid(36, 26) fluid(28, 0);
+    border-top: rem(1) solid color-mix(in srgb, var(--color-dark) 14%, transparent);
+
+    &:last-child {
+      border-bottom: rem(1) solid color-mix(in srgb, var(--color-dark) 14%, transparent);
+    }
+
+    &::before {
+      position: absolute;
+      top: fluid(34, 24);
+      bottom: fluid(34, 24);
+      left: 0;
+      width: rem(3);
+      content: '';
+      background: var(--color-accent);
+      border-radius: rem(4);
+      transform: scaleY(0);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h3 {
+      color: var(--color-dark);
+      font-family: var(--font-family-accent);
+      font-size: fluid(32, 23);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    p {
+      max-width: rem(720);
+      color: var(--color-text);
+      font-size: rem(24);
+      line-height: 1.55;
+    }
+
+    @include hover {
+      &::before {
+        transform: scaleY(1);
+      }
+
+      .mud-challenges__icon {
+        color: var(--color-white);
+        background: var(--color-accent);
+        border-color: var(--color-accent);
+      }
+    }
+  }
+
+  &__meta {
+    display: flex;
+    gap: fluid(18, 12);
+    align-items: center;
+  }
+
+  &__number {
+    color: color-mix(in srgb, var(--color-dark) 32%, transparent);
+    font-size: rem(14);
+    font-weight: 750;
+    letter-spacing: 0.09em;
+  }
+
+  &__icon {
+    display: grid;
+    width: fluid(58, 48);
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--color-accent);
+    background: var(--color-surface);
+    border: rem(1) solid color-mix(in srgb, var(--color-accent) 38%, transparent);
+    border-radius: 50%;
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+
+    svg {
+      width: fluid(31, 26);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  @include tablet {
+    &__item {
+      grid-template-columns: auto 1fr;
+    }
+
+    &__item p {
+      grid-column: 2;
+    }
+  }
+
+  @include mobile {
+    &__item {
+      grid-template-columns: 1fr;
+      gap: rem(18);
+    }
+
+    &__item p {
+      grid-column: 1;
+      font-size: rem(19);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__item::before,
+    &__icon {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,130 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import './EducationGallery.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const title = locale === 'ru' ? 'Галерея' : 'Gallery';
+const openLabel = locale === 'ru' ? 'Открыть фотографию' : 'Open photo';
+const closeLabel = locale === 'ru' ? 'Закрыть фотографию' : 'Close photo';
+const images = [
+  {
+    src: '/images/education/training-gallery-06.jpg',
+    width: 1280,
+    height: 720,
+    alt: locale === 'ru' ? 'Занятие по буровым растворам в учебной аудитории' : 'Drilling fluids class in the training room',
+  },
+  {
+    src: '/images/education/training-gallery-01.jpeg',
+    width: 4032,
+    height: 3024,
+    alt: locale === 'ru' ? 'Выступление эксперта HYPROTEC на отраслевом мероприятии' : 'HYPROTEC expert speaking at an industry event',
+  },
+  {
+    src: '/images/education/training-gallery-03.jpg',
+    width: 1280,
+    height: 720,
+    alt: locale === 'ru' ? 'Преподаватель HYPROTEC проводит очное обучение' : 'HYPROTEC instructor delivering an in-person course',
+  },
+  {
+    src: '/images/education/training-gallery-02.jpeg',
+    width: 4032,
+    height: 3024,
+    alt: locale === 'ru' ? 'Презентация HYPROTEC для специалистов отрасли' : 'HYPROTEC presentation for industry specialists',
+  },
+  {
+    src: '/images/education/training-gallery-04.jpg',
+    width: 1280,
+    height: 720,
+    alt: locale === 'ru' ? 'Подготовка преподавателя к занятию по буровым растворам' : 'Instructor preparing for a drilling fluids class',
+  },
+  {
+    src: '/images/education/training-gallery-05.jpg',
+    width: 1280,
+    height: 720,
+    alt: locale === 'ru' ? 'Слушатели курса HYPROTEC во время занятия' : 'HYPROTEC course participants during a class',
+  },
+];
+---
+
+<section class="education-gallery" id="gallery" aria-labelledby="education-gallery-title" data-education-gallery>
+  <SectionHeader id="education-gallery-title" title={title} />
+
+  <div class="education-gallery__grid container">
+    {images.map((item, index) => {
+      const src = withBase(item.src);
+
+      return (
+        <a
+          class="education-gallery__item"
+          href={src}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${openLabel}: ${item.alt}`}
+          data-gallery-item
+          data-gallery-src={src}
+          data-gallery-alt={item.alt}
+        >
+          <img
+            src={src}
+            alt={item.alt}
+            width={item.width}
+            height={item.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="education-gallery__index" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span class="education-gallery__expand" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 5H5v4M15 5h4v4M9 19H5v-4M15 19h4v-4" />
+            </svg>
+          </span>
+        </a>
+      );
+    })}
+  </div>
+
+  <dialog class="education-gallery__dialog" data-gallery-dialog aria-label={title}>
+    <button class="education-gallery__close" type="button" aria-label={closeLabel} data-gallery-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <img src="" alt="" data-gallery-dialog-image />
+  </dialog>
+</section>
+
+<script>
+  const galleries = document.querySelectorAll<HTMLElement>('[data-education-gallery]');
+
+  galleries.forEach((gallery) => {
+    const dialog = gallery.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
+    const dialogImage = gallery.querySelector<HTMLImageElement>('[data-gallery-dialog-image]');
+    const closeButton = gallery.querySelector<HTMLButtonElement>('[data-gallery-close]');
+
+    if (!dialog || !dialogImage || !closeButton) return;
+
+    gallery.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]').forEach((item) => {
+      item.addEventListener('click', (event) => {
+        if (typeof dialog.showModal !== 'function') return;
+
+        event.preventDefault();
+        dialogImage.src = item.dataset.gallerySrc ?? item.href;
+        dialogImage.alt = item.dataset.galleryAlt ?? '';
+        dialog.showModal();
+      });
+    });
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>

@@ -1,0 +1,17 @@
+---
+import './HomeMotion.scss';
+---
+
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion-enabled');
+  }
+</script>
+
+<div class="home-motion" data-home-motion>
+  <slot />
+</div>
+
+<script>
+  import './HomeMotion.client';
+</script>

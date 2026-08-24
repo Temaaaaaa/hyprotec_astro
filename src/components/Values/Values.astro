@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../../i18n/types';
+import CardCarousel from '../CardCarousel/CardCarousel.astro';
+import { valuesContent } from './values.data';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = valuesContent[locale];
+---
+
+<CardCarousel
+  id="values"
+  title={content.title}
+  items={content.items}
+  labels={{
+    carousel: content.carouselLabel,
+    previous: content.previousLabel,
+    next: content.nextLabel,
+    slide: content.slideLabel,
+  }}
+  className="values"
+/>

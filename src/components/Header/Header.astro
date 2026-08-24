@@ -1,0 +1,174 @@
+---
+import { headerNavigation } from './header.data';
+import type { Locale } from './header.types';
+import { findRouteByPath, getLanguageUrls } from '../../config/routes';
+import { getRoutePath } from '../../config/routes';
+import { withBase } from '../../utils/paths';
+import './Header.scss';
+
+interface Props {
+  locale?: Locale;
+  currentPath?: string;
+  languageUrls?: Partial<Record<Locale, string>>;
+}
+
+const {
+  locale = 'ru',
+  currentPath = Astro.url.pathname,
+  languageUrls = {},
+} = Astro.props;
+
+const navigation = headerNavigation[locale];
+const currentRoute = findRouteByPath(currentPath);
+const resolvedLanguageUrls: Partial<Record<Locale, string>> = currentRoute
+  ? getLanguageUrls(currentRoute)
+  : {};
+const servicesId = `header-services-${locale}`;
+const normalizedCurrentPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const normalizePath = (href: string) => {
+  const pathname = new URL(href, Astro.site).pathname;
+  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+};
+const isCurrent = (href: string) => !href.includes('#') && normalizePath(href) === normalizedCurrentPath;
+
+const languages: Array<{ code: Locale; label: string; href: string }> = [
+  { code: 'ru', label: 'RU', href: languageUrls.ru ?? resolvedLanguageUrls.ru ?? getRoutePath('home', 'ru') },
+  { code: 'en', label: 'EN', href: languageUrls.en ?? resolvedLanguageUrls.en ?? getRoutePath('home', 'en') },
+];
+---
+
+<header class="header" data-header>
+  <div class="header__body">
+    <div class="header__body-inner container">
+      <a
+        class="header__logo logo"
+        href={navigation.homeHref}
+        aria-label={navigation.homeLabel}
+        title={navigation.homeLabel}
+      >
+        <img
+          class="logo__image"
+          src={withBase('/images/brand/hyprotec-logo.svg')}
+          alt="HYPROTEC"
+          width="300"
+          height="50"
+        />
+      </a>
+
+      <div class="header__overlay" id="header-panel" data-header-overlay>
+        <nav class="header__menu" aria-label={navigation.menuLabel}>
+          <ul class="header__menu-list">
+            <li class="header__menu-item">
+              <a class="header__menu-link" href={navigation.primaryLinks[0].href} data-header-navigation-link>
+                {navigation.primaryLinks[0].label}
+              </a>
+            </li>
+
+            <li class="header__menu-item header__menu-item--has-submenu" data-header-submenu-item>
+              <a
+                class="header__menu-link"
+                href={`${navigation.homeHref}#services-section`}
+                aria-haspopup="true"
+                aria-expanded="false"
+                data-header-submenu-trigger
+              >
+                {navigation.servicesLabel}
+                <span class="header__submenu-caret" aria-hidden="true">▾</span>
+              </a>
+
+              <button
+                class="header__submenu-toggle visible-mobile"
+                type="button"
+                aria-label={navigation.showServicesLabel}
+                aria-controls={servicesId}
+                aria-expanded="false"
+                data-open-label={navigation.showServicesLabel}
+                data-close-label={navigation.hideServicesLabel}
+                data-header-submenu-trigger
+                data-header-submenu-toggle
+              >
+                <span class="header__submenu-icon" aria-hidden="true"></span>
+              </button>
+
+              <ul class="header__submenu" id={servicesId} aria-label={navigation.servicesLabel}>
+                {navigation.serviceLinks.map((link) => (
+                  <li class="header__submenu-item">
+                    <a
+                      class="header__submenu-link"
+                      href={link.href}
+                      aria-current={isCurrent(link.href) ? 'page' : undefined}
+                      data-header-navigation-link
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+
+            {navigation.primaryLinks.slice(1).map((link) => (
+              <li class="header__menu-item">
+                <a class="header__menu-link" href={link.href} data-header-navigation-link>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav class="header__language-select" aria-label={navigation.languageLabel}>
+          {languages.map((language) => (
+            <a
+              href={language.href}
+              lang={language.code}
+              hreflang={language.code}
+              aria-current={language.code === locale ? 'true' : undefined}
+              data-language-switch
+              data-header-navigation-link
+            >
+              {language.label}
+            </a>
+          ))}
+        </nav>
+
+        <button
+          class="header__theme-toggle"
+          type="button"
+          aria-label={locale === 'ru' ? 'Включить тёмную тему' : 'Enable dark theme'}
+          aria-pressed="false"
+          data-theme-toggle
+          data-dark-label={locale === 'ru' ? 'Включить тёмную тему' : 'Enable dark theme'}
+          data-light-label={locale === 'ru' ? 'Включить светлую тему' : 'Enable light theme'}
+        >
+          <svg class="header__theme-icon header__theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"></path>
+          </svg>
+          <svg class="header__theme-icon header__theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <button
+        class="header__burger-button burger-button visible-mobile"
+        type="button"
+        aria-label={navigation.openMenuLabel}
+        aria-controls="header-panel"
+        aria-expanded="false"
+        data-open-label={navigation.openMenuLabel}
+        data-close-label={navigation.closeMenuLabel}
+        data-header-burger
+      >
+        <span class="burger-button__line"></span>
+        <span class="burger-button__line"></span>
+        <span class="burger-button__line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import './Header.client';
+  import './ThemeToggle.client';
+</script>

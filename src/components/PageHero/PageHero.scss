@@ -1,0 +1,108 @@
+@use '../../styles/helpers' as *;
+
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: min(rem(760), calc(100dvh - rem(60)));
+  overflow: hidden;
+  place-items: center;
+  color: var(--color-white);
+  background: var(--color-dark-900);
+
+  &__image,
+  &__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__image {
+    z-index: -2;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__shade {
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(7, 9, 11, 0.48) 0%, rgba(7, 9, 11, 0.68) 100%),
+      radial-gradient(circle at 50% 48%, transparent 0%, rgba(0, 0, 0, 0.22) 78%);
+  }
+
+  &--accent &__shade {
+    background:
+      linear-gradient(rgba(72, 4, 8, 0.7), rgba(36, 2, 5, 0.78)),
+      rgba(0, 0, 0, 0.28);
+  }
+
+  &--viewport {
+    min-height: calc(100dvh - rem(60));
+  }
+
+  &--without-rule &__content::before {
+    display: none;
+  }
+
+  &__content {
+    display: grid;
+    width: 100%;
+    max-width: rem(1280);
+    gap: fluid(22, 12);
+    justify-items: center;
+    text-align: center;
+
+    &::before {
+      width: fluid(72, 44);
+      height: rem(3);
+      border-radius: 999px;
+      background: var(--color-accent);
+      content: '';
+    }
+  }
+
+  &__eyebrow,
+  &__subtitle {
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  &__eyebrow {
+    color: var(--color-accent);
+    font-size: fluid(18, 14);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    max-width: 22ch;
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-family-base);
+    font-size: fluid(68, 30);
+    font-weight: 750;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    text-shadow: 0 rem(8) rem(32) rgba(0, 0, 0, 0.28);
+  }
+
+  &__subtitle {
+    max-width: 44ch;
+    font-size: fluid(28, 16);
+    font-weight: 600;
+    line-height: 1.3;
+    text-shadow: 0 rem(4) rem(20) rgba(0, 0, 0, 0.4);
+  }
+
+  @include mobile {
+    min-height: calc(100svh - rem(54));
+
+    &--viewport {
+      min-height: calc(100svh - rem(54));
+    }
+  }
+}

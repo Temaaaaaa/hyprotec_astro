@@ -1,0 +1,12 @@
+---
+import ServicePageLayout from '../../layouts/ServicePageLayout.astro';
+import CalibrationOverview from '../../components/CalibrationOverview/CalibrationOverview.astro';
+import CalibrationServiceCenter from '../../components/CalibrationServiceCenter/CalibrationServiceCenter.astro';
+import Contacts from '../../components/Contacts/Contacts.astro';
+---
+
+<ServicePageLayout page="calibration" locale="ru" showPageNavigation={false}>
+  <CalibrationOverview locale="ru" />
+  <CalibrationServiceCenter locale="ru" />
+  <Contacts locale="ru" />
+</ServicePageLayout>

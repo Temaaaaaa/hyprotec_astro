@@ -1,0 +1,34 @@
+---
+import type { FeatureIconName } from './features.types';
+
+interface Props {
+  name: FeatureIconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {name === 'team' && (
+    <>
+      <circle cx="10" cy="8" r="4"></circle>
+      <path d="M2 21a8 8 0 0 1 16 0"></path>
+      <path d="M17 3.5a4 4 0 0 1 0 9"></path>
+      <path d="M22 21a7 7 0 0 0-4.2-6.4"></path>
+    </>
+  )}
+  {name === 'technology' && (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+      <rect x="9" y="9" width="6" height="6"></rect>
+      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+    </>
+  )}
+  {name === 'research' && (
+    <>
+      <path d="M9 2h6M10 2v7.3L4.7 18.5A2.3 2.3 0 0 0 6.7 22h10.6a2.3 2.3 0 0 0 2-3.5L14 9.3V2"></path>
+      <path d="M7.2 17h9.6"></path>
+      <path d="M9.2 13h5.6"></path>
+    </>
+  )}
+</svg>

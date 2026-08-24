@@ -1,0 +1,66 @@
+---
+export type AboutIconName = 'expertise' | 'research' | 'team' | 'innovation' | 'science' | 'education' | 'trade' | 'service';
+
+interface Props {
+  name: AboutIconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {name === 'expertise' && (
+    <>
+      <path d="m16 3 4 2.3 4.6.1 2.2 4 4 2.4-.1 4.6 2.3 4-2.3 4 .1 4.6-4 2.3-2.2 4-4.6.1L16 29l-4-2.3-4.6-.1-2.2-4-4-2.4.1-4.6-2.3-4 2.3-4-.1-4.6 4-2.3 2.2-4 4.6-.1L16 3Z" />
+      <circle cx="16" cy="16" r="5" />
+      <path d="m13.5 16 1.7 1.7 3.4-3.6" />
+    </>
+  )}
+  {name === 'research' && (
+    <>
+      <path d="M11 4h10M13 4v8L6.8 23a3 3 0 0 0 2.6 4.5h13.2a3 3 0 0 0 2.6-4.5L19 12V4" />
+      <path d="M9.5 22h13M11.5 18c2-1 3.5 1 5.5 0s3.5-1 5.5 0" />
+      <circle cx="23.5" cy="8.5" r="1.5" />
+    </>
+  )}
+  {name === 'team' && (
+    <>
+      <path d="M16 3.5 6.5 7.2v7.4c0 6 4 10.8 9.5 13 5.5-2.2 9.5-7 9.5-13V7.2L16 3.5Z" />
+      <circle cx="16" cy="13" r="3" />
+      <path d="M10.7 21a5.5 5.5 0 0 1 10.6 0" />
+    </>
+  )}
+  {name === 'innovation' && (
+    <>
+      <path d="M16 3.5a9 9 0 0 0-5.5 16.1V23h11v-3.4A9 9 0 0 0 16 3.5Z" />
+      <path d="M12.5 27h7M13.5 23v-5.5l-2-2M18.5 23v-5.5l2-2M13.5 14.5l2.5 3 2.5-3" />
+    </>
+  )}
+  {name === 'science' && (
+    <>
+      <ellipse cx="16" cy="16" rx="13" ry="5.5" />
+      <ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(60 16 16)" />
+      <ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(120 16 16)" />
+      <circle cx="16" cy="16" r="1.7" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {name === 'education' && (
+    <>
+      <path d="m3 12 13-7 13 7-13 7-13-7Z" />
+      <path d="M8 15.2V22c4.8 3.8 11.2 3.8 16 0v-6.8M28.5 13v8" />
+    </>
+  )}
+  {name === 'trade' && (
+    <>
+      <path d="M3.5 13 16 5l12.5 8v14H3.5V13Z" />
+      <path d="M8 27V14.5h16V27M11 18.5h10M11 22.5h10" />
+      <path d="M16 5v5" />
+    </>
+  )}
+  {name === 'service' && (
+    <>
+      <path d="M19 4.2a6 6 0 0 0-7.2 7.6L4.5 19a3.5 3.5 0 0 0 5 5l7.2-7.2a6 6 0 0 0 7.6-7.2l-4 4-3.5-1-1-3.5 3.2-4.9Z" />
+      <circle cx="7.2" cy="21.8" r="1" />
+    </>
+  )}
+</svg>

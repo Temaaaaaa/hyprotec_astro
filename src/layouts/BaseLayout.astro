@@ -1,0 +1,73 @@
+---
+import '../styles/global.scss';
+import type { Locale } from '../i18n/types';
+import { withBase } from '../utils/paths';
+import { ClientRouter } from 'astro:transitions';
+import PageTransition from '../components/PageTransition/PageTransition.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Locale;
+  canonicalPath?: string;
+  image?: string;
+  alternateUrls?: Partial<Record<Locale, string>>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang = 'ru',
+  canonicalPath = Astro.url.pathname,
+  image,
+  alternateUrls = {},
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, Astro.site);
+const socialImage = image ? new URL(image, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        try {
+          const storedTheme = localStorage.getItem('hyprotec:theme');
+          const theme = storedTheme === 'light' || storedTheme === 'dark'
+            ? storedTheme
+            : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
+    <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
+    <link rel="canonical" href={canonical} />
+    {Object.entries(alternateUrls).map(([locale, href]) => (
+      <link rel="alternate" hreflang={locale} href={new URL(href, Astro.site)} />
+    ))}
+    {alternateUrls.ru && <link rel="alternate" hreflang="x-default" href={new URL(alternateUrls.ru, Astro.site)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    <title>{title}</title>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <slot />
+    <PageTransition />
+  </body>
+</html>

@@ -1,0 +1,52 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { educationTrainingContent } from './educationTraining.data';
+import './EducationTraining.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = educationTrainingContent[locale];
+---
+
+<section class="education-training" id="training" aria-labelledby="education-training-title">
+  <SectionHeader id="education-training-title" title={content.title} />
+
+  <div class="education-training__inner container">
+    <div class="education-training__story">
+      <div class="education-training__copy">
+        {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <figure class="education-training__visual">
+        <img
+          src={withBase('/images/services/education.jpg')}
+          alt={content.imageAlt}
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="education-training__visual-mark" aria-hidden="true">HYPROTEC</span>
+      </figure>
+    </div>
+
+    <div class="education-training__results">
+      <p class="education-training__lead">{content.lead}</p>
+      <ol class="education-training__outcomes">
+        {content.outcomes.map((outcome, index) => (
+          <li>
+            <span class="education-training__number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span>{outcome}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

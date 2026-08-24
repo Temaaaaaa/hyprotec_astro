@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { supervisingOverviewContent } from './supervisingOverview.data';
+import './SupervisingOverview.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = supervisingOverviewContent[locale];
+---
+
+<section class="supervising-overview" id="overview" aria-labelledby="supervising-overview-title">
+  <SectionHeader id="supervising-overview-title" title={content.title} />
+
+  <div class="supervising-overview__inner container">
+    <div class="supervising-overview__copy">
+      {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <figure class="supervising-overview__visual">
+      <img
+        src={withBase('/images/supervising/field-supervision.jpg')}
+        alt={content.imageAlt}
+        width="1280"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>

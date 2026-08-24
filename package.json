@@ -1,0 +1,22 @@
+{
+  "name": "hyprotec-astro",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "HYPROTEC corporate website",
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.2.4",
+    "sass": "^1.80.6",
+    "typescript": "^6.0.3"
+  }
+}

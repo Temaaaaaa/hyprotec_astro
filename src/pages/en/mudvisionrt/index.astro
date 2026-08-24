@@ -1,0 +1,27 @@
+---
+import ServicePageLayout from '../../../layouts/ServicePageLayout.astro';
+import VideoTour from '../../../components/VideoTour/VideoTour.astro';
+import MudVisionChallenges from '../../../components/MudVisionChallenges/MudVisionChallenges.astro';
+import MudVisionCapabilities from '../../../components/MudVisionCapabilities/MudVisionCapabilities.astro';
+import MudVisionBenefits from '../../../components/MudVisionBenefits/MudVisionBenefits.astro';
+import MudVisionValue from '../../../components/MudVisionValue/MudVisionValue.astro';
+import MudVisionGallery from '../../../components/MudVisionGallery/MudVisionGallery.astro';
+import Contacts from '../../../components/Contacts/Contacts.astro';
+---
+
+<ServicePageLayout page="mudvisionrt" locale="en" showPageNavigation={false}>
+  <VideoTour
+    locale="en"
+    id="overview"
+    title="MudVisionRT animated presentation"
+    caption="Visualization of the drilling-fluid monitoring system functionality"
+    source="/video/Hyprotec-Master-fixed.mp4"
+    persistKey="mudvisionrt-presentation"
+  />
+  <MudVisionChallenges locale="en" />
+  <MudVisionCapabilities locale="en" />
+  <MudVisionBenefits locale="en" />
+  <MudVisionValue locale="en" />
+  <MudVisionGallery locale="en" />
+  <Contacts locale="en" />
+</ServicePageLayout>

@@ -1,0 +1,71 @@
+@use '../../styles/helpers' as *;
+
+.page-transition {
+  display: grid;
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  place-items: center;
+  background: var(--color-surface);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.26s;
+
+  &[data-state='entering'],
+  &[data-state='leaving'] {
+    visibility: visible;
+    pointer-events: all;
+    transition-delay: 0s;
+  }
+
+  &[data-state='entering'] {
+    opacity: 1;
+
+    .page-transition__logo {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  &[data-state='leaving'] {
+    opacity: 0;
+
+    .page-transition__logo {
+      opacity: 0;
+      filter: blur(rem(5));
+      transform: translate3d(24vw, 0, 0) scale(1.1);
+    }
+  }
+
+  &__logo {
+    display: block;
+    width: min(66vw, rem(880));
+    height: auto;
+    opacity: 0;
+    filter: blur(rem(12));
+    transform: translate3d(-3vw, 0, 0) scale(0.42);
+    transition:
+      opacity 0.2s ease,
+      filter 0.32s ease,
+      transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, filter, transform;
+  }
+
+  @include mobile {
+    &__logo {
+      width: min(78vw, rem(480));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .page-transition * {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

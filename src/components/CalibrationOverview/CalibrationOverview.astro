@@ -1,0 +1,53 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { calibrationOverviewContent } from './calibrationOverview.data';
+import './CalibrationOverview.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = calibrationOverviewContent[locale];
+---
+
+<section class="calibration-overview" id="overview" aria-labelledby="calibration-overview-title">
+  <SectionHeader id="calibration-overview-title" title={content.title} />
+
+  <div class="calibration-overview__inner container">
+    <div class="calibration-overview__main">
+      <div class="calibration-overview__copy">
+        <p>{content.intro}</p>
+      </div>
+
+      <figure class="calibration-overview__visual">
+        <img
+          src={withBase('/images/services/ntc.jpg')}
+          alt={content.imageAlt}
+          width="1680"
+          height="945"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+
+    <ul class="calibration-overview__facts">
+      {content.facts.map((fact, index) => (
+        <li>
+          <div class="calibration-overview__fact-top" aria-hidden="true">
+            <span class="calibration-overview__check">
+              <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18.5 8" /></svg>
+            </span>
+            <span class="calibration-overview__fact-number">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </div>
+          <p>{fact}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

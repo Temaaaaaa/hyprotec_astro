@@ -1,0 +1,62 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { mudVisionCapabilitiesContent } from './mudVisionCapabilities.data';
+import './MudVisionCapabilities.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = mudVisionCapabilitiesContent[locale];
+---
+
+<section class="mud-capabilities" id="capabilities" aria-labelledby="mud-capabilities-title">
+  <SectionHeader id="mud-capabilities-title" title={content.title} />
+
+  <div class="mud-capabilities__inner container">
+    <div class="mud-capabilities__overview">
+      <figure class="mud-capabilities__visual">
+        <img
+          src={withBase('/images/monitoring/mud-laboratory.jpg')}
+          alt={content.imageAlt}
+          width="1168"
+          height="1112"
+          loading="lazy"
+          decoding="async"
+        />
+        <span aria-hidden="true">MudVisionRT</span>
+      </figure>
+
+      <div class="mud-capabilities__copy">
+        <h3>{content.descriptionTitle}</h3>
+        {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <div class="mud-capabilities__analysis">
+      <header class="mud-capabilities__analysis-header">
+        <h3>{content.analysisTitle}</h3>
+        <p>{content.analysisTime}</p>
+      </header>
+
+      <ol class="mud-capabilities__parameters">
+        {content.parameters.map((parameter, index) => (
+          <li>
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <strong>{parameter}</strong>
+          </li>
+        ))}
+      </ol>
+
+      <p class="mud-capabilities__automatic">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18.5 8" /></svg>
+        </span>
+        {content.automatic}
+      </p>
+    </div>
+  </div>
+</section>

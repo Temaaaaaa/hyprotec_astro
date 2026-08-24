@@ -1,0 +1,56 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { equipmentContent } from './equipment.data';
+import { withBase } from '../../utils/paths';
+import './Equipment.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = equipmentContent[locale];
+---
+
+<section class="equipment" id="equipment" aria-labelledby="equipment-title">
+  <SectionHeader id="equipment-title" title={content.title} />
+
+  <div class="equipment__body container">
+    <div class="equipment__overview">
+      <div class="equipment__content">
+        <p class="equipment__eyebrow">{content.eyebrow}</p>
+        <div class="equipment__copy">
+          {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+
+      <figure class="equipment__media">
+        <img
+          class="equipment__image"
+          src={withBase('/images/equipment/laboratory-equipment-exhibition.jpg')}
+          alt={content.imageAlt}
+          loading="lazy"
+          decoding="async"
+          width="1280"
+          height="960"
+        />
+        <figcaption class="equipment__badge">
+          <span class="equipment__badge-mark" aria-hidden="true"></span>
+          {content.imageBadge}
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="equipment__challenges">
+      <h3 class="equipment__challenges-title">{content.challengesTitle}</h3>
+      <ol class="equipment__list" aria-label={content.challengesLabel}>
+        {content.challenges.map((challenge) => (
+          <li class="equipment-point">
+            <p class="equipment-point__text">{challenge}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

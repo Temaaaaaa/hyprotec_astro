@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { ntcOutfitContent } from './ntcOutfit.data';
+import './NtcOutfit.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = ntcOutfitContent[locale];
+---
+
+<section class="ntc-outfit" id="outfit" aria-labelledby="outfit-title">
+  <SectionHeader id="outfit-title" title={content.title} />
+
+  <div class="ntc-outfit__inner container">
+    <div class="ntc-outfit__copy">
+      {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <figure class="ntc-outfit__visual">
+      <img
+        src={withBase('/images/laboratories/cement/cement-laboratory-overview.jpeg')}
+        alt={content.imageAlt}
+        width="1680"
+        height="1240"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <dl class="ntc-outfit__stats" aria-label={content.title}>
+      {content.stats.map((stat) => (
+        <div class="ntc-outfit__stat">
+          <dt>{stat.value}</dt>
+          <dd>{stat.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

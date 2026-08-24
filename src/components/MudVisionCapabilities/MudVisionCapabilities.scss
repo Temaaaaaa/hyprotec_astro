@@ -1,0 +1,220 @@
+@use '../../styles/helpers' as *;
+
+.mud-capabilities {
+  padding-block: fluid(108, 64);
+  background: var(--color-surface);
+
+  &__inner {
+    margin-top: fluid(52, 30);
+  }
+
+  &__overview {
+    display: grid;
+    grid-template-columns: minmax(rem(360), 0.82fr) minmax(0, 1.18fr);
+    gap: fluid(76, 34);
+    align-items: center;
+  }
+
+  &__visual {
+    position: relative;
+    margin: 0;
+
+    &::after {
+      position: absolute;
+      z-index: -1;
+      right: rem(-16);
+      bottom: rem(-16);
+      width: 58%;
+      height: 42%;
+      content: '';
+      border: rem(2) solid color-mix(in srgb, var(--color-accent) 44%, transparent);
+      border-radius: fluid(26, 18);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: fluid(26, 18);
+      box-shadow: 0 rem(22) rem(58) rgba(23, 31, 34, 0.14);
+    }
+
+    > span {
+      position: absolute;
+      right: fluid(24, 16);
+      bottom: fluid(22, 14);
+      padding: rem(8) rem(13);
+      color: var(--color-white);
+      font-size: rem(13);
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      background: rgba(20, 20, 20, 0.72);
+      border: rem(1) solid rgba(255, 255, 255, 0.23);
+      border-radius: rem(999);
+      backdrop-filter: blur(rem(8));
+    }
+  }
+
+  &__copy {
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h3 {
+      margin-bottom: fluid(30, 20);
+      color: var(--color-dark);
+      font-family: var(--font-family-accent);
+      font-size: fluid(42, 28);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    p {
+      color: var(--color-text);
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: 1.58;
+    }
+
+    p + p {
+      margin-top: fluid(28, 20);
+    }
+  }
+
+  &__analysis {
+    margin-top: fluid(72, 46);
+    padding: fluid(38, 24);
+    background: var(--color-surface);
+    border: rem(1) solid color-mix(in srgb, var(--color-dark) 12%, transparent);
+    border-radius: fluid(24, 18);
+    box-shadow: 0 rem(16) rem(44) rgba(23, 31, 34, 0.08);
+  }
+
+  &__analysis-header {
+    display: flex;
+    gap: rem(18);
+    align-items: baseline;
+    justify-content: space-between;
+
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h3 {
+      color: var(--color-dark);
+      font-family: var(--font-family-accent);
+      font-size: fluid(38, 27);
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--color-accent);
+      font-size: rem(24);
+      font-weight: 700;
+    }
+  }
+
+  &__parameters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 fluid(28, 18);
+    margin: fluid(32, 22) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: rem(13);
+      align-items: start;
+      padding-block: fluid(22, 17);
+      border-top: rem(1) solid color-mix(in srgb, var(--color-dark) 12%, transparent);
+    }
+
+    span {
+      padding-top: rem(4);
+      color: var(--color-accent);
+      font-size: rem(13);
+      font-weight: 750;
+      letter-spacing: 0.08em;
+    }
+
+    strong {
+      color: var(--color-text);
+      font-size: rem(23);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+  }
+
+  &__automatic {
+    display: flex;
+    gap: rem(15);
+    align-items: center;
+    margin: fluid(28, 20) 0 0;
+    color: var(--color-dark);
+    font-size: rem(24);
+    font-weight: 700;
+
+    span {
+      display: grid;
+      flex: 0 0 auto;
+      width: rem(38);
+      aspect-ratio: 1;
+      place-items: center;
+      color: var(--color-white);
+      background: var(--color-accent);
+      border-radius: 50%;
+    }
+
+    svg {
+      width: rem(21);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  @include tablet {
+    &__overview {
+      grid-template-columns: 1fr;
+    }
+
+    &__visual {
+      max-width: rem(780);
+    }
+
+    &__parameters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @include mobile {
+    &__copy p {
+      font-size: rem(19);
+    }
+
+    &__analysis-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__analysis-header p,
+    &__automatic {
+      font-size: rem(19);
+    }
+
+    &__parameters {
+      grid-template-columns: 1fr;
+    }
+
+    &__parameters strong {
+      font-size: rem(18);
+    }
+  }
+}

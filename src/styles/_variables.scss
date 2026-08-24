@@ -1,0 +1,48 @@
+@use 'helpers' as *;
+
+
+:root {
+  --color-white: #FFFF;
+  --color-surface: #FFFF;
+  --color-surface-raised: #FFFF;
+  --color-light: #FFFF;
+  --color-dark: #141414;
+  --color-text: #22292b;
+  --color-dark-15: rgba(20, 20, 20, 0.15);
+  --color-dark-700: #495155;
+  --color-gray: #9D9B99;
+  --color-gray-400: #a9b0ba;
+  --color-accent: #E73439;
+  --color-gray-300: #c7cbd1;
+  --color-dark-900: #22292b;
+
+  --font-family-base: 'Inter', sans-serif;
+  --font-family-accent: 'Kumbh Sans', sans-serif;
+
+  --container-width: #{rem(1600)};
+  --container-padding-x: #{rem(16)};
+
+  --transition-duration: 0.2s;
+  --transition-fast: 0.25s;
+  --100vw: 100vw;
+
+  --border: #{rem(1)} solid var(--color-accent);
+
+  @include laptop {
+    --container-width: #{rem(1280)};
+  }
+
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-surface: #121416;
+  --color-surface-raised: #1b1e21;
+  --color-dark: #f1f3f4;
+  --color-text: #c5cacc;
+  --color-dark-15: rgba(241, 243, 244, 0.16);
+  --color-dark-700: #b7bec2;
+  --color-gray: #aaaead;
+  --color-gray-400: #8e979d;
+  --color-gray-300: #3c4246;
+}

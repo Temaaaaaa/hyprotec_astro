@@ -1,0 +1,116 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import AboutIcon, { type AboutIconName } from './AboutIcon.astro';
+import { aboutContent } from './about.data';
+import { withBase } from '../../utils/paths';
+import './About.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = aboutContent[locale];
+const textItems = content.items.filter((item) => item.type === 'text');
+const introItems = textItems.filter((item) => !item.title);
+const centerItems = textItems.filter((item) => item.title);
+const patent = content.items.find((item) => item.type === 'patent');
+const detailIcons: AboutIconName[] = ['research', 'team'];
+const centerIcons: AboutIconName[] = ['innovation', 'science', 'education', 'trade', 'service'];
+const labels = locale === 'ru'
+  ? {
+      expertise: 'Независимая инженерная экспертиза',
+      structure: 'Направления HYPROTEC',
+      patent: 'Интеллектуальная собственность',
+      openPatent: 'Открыть документ',
+    }
+  : {
+      expertise: 'Independent engineering expertise',
+      structure: 'HYPROTEC business areas',
+      patent: 'Intellectual property',
+      openPatent: 'Open document',
+    };
+---
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <SectionHeader id="about-title" title={content.title} />
+
+  <div class="about__body container">
+    <div class="about__intro">
+      {introItems[0] && (
+        <article class="about-lead">
+          <div class="about-lead__label">
+            <span class="about-lead__icon"><AboutIcon name="expertise" /></span>
+            <p class="about-lead__eyebrow">{labels.expertise}</p>
+          </div>
+          <div class="about-lead__copy">
+            <p>{introItems[0].text}</p>
+          </div>
+        </article>
+      )}
+
+      <div class="about__intro-details">
+        {introItems.slice(1).map((item, index) => (
+          <article class="about-detail">
+            <div class="about-detail__marker">
+              <span class="about-detail__icon" aria-hidden="true"><AboutIcon name={detailIcons[index]} /></span>
+              <span class="about-detail__number" aria-hidden="true">{String(index + 2).padStart(2, '0')}</span>
+            </div>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="about__showcase">
+      <div class="about-centers">
+        <p class="about-centers__eyebrow">{labels.structure}</p>
+        <ul class="about-centers__list">
+          {centerItems.map((item, index) => (
+            <li class="about-center-card">
+              <div class="about-center-card__head">
+                <span class="about-center-card__icon" aria-hidden="true"><AboutIcon name={centerIcons[index]} /></span>
+                <span class="about-center-card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <div class="about-center-card__content">
+                <h3>
+                  <span>{item.title?.split(' ')[0]}</span>{` ${item.title?.split(' ').slice(1).join(' ')}`}
+                </h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {patent && patent.type === 'patent' && (
+        <aside class="about-patent">
+          <p class="about-patent__eyebrow">{labels.patent}</p>
+          <a
+            class="about-patent__link"
+            href={withBase('/images/company/hyprotec-patent-2852367.webp')}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${patent.caption}. ${labels.openPatent}`}
+          >
+            <span class="about-patent__image-frame">
+              <img
+                class="about-patent__image"
+                src={withBase('/images/company/hyprotec-patent-2852367.webp')}
+                width="1190"
+                height="1684"
+                loading="lazy"
+                alt={patent.alt}
+              />
+            </span>
+            <span class="about-patent__meta">
+              <strong>{patent.caption}</strong>
+              <span>{labels.openPatent}<span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+        </aside>
+      )}
+    </div>
+  </div>
+</section>

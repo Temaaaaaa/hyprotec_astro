@@ -1,0 +1,79 @@
+---
+import type { Locale } from '../../i18n/types';
+import { siteConfig } from '../../config/site';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { contactsContent } from './contacts.data';
+import './Contacts.scss';
+
+interface Props {
+  locale?: Locale;
+  title?: string;
+  id?: string;
+}
+
+const { locale = 'ru', title, id = 'contacts' } = Astro.props;
+const content = contactsContent[locale];
+---
+
+<section class="contacts" id={id} aria-labelledby={`${id}-title`}>
+  <SectionHeader
+    id={`${id}-title`}
+    title={title ?? content.title}
+    subtitle={content.subtitle}
+    subtitleLayout="stacked"
+  />
+
+  <div class="contacts__list container">
+    {siteConfig.offices.map((office) => (
+      <article class="contact-office">
+        <div class="contact-office__details">
+          <header class="contact-office__header">
+            <div>
+              <p class="contact-office__eyebrow">{content.officeLabel}</p>
+              <h3 class="contact-office__title">{office.name[locale]}</h3>
+            </div>
+          </header>
+
+          <div class="contact-office__links">
+            <a class="contact-office__phone" href={office.phoneHref}>{office.phone}</a>
+            <a class="contact-office__email" href={`mailto:${office.email}`}>{office.email}</a>
+          </div>
+
+          <dl class="contact-office__meta">
+            <div>
+              <dt>{content.scheduleLabel}</dt>
+              <dd>{office.schedule[locale]}</dd>
+            </div>
+            <div>
+              <dt>{content.addressLabel}</dt>
+              <dd><address>{office.address[locale]}</address></dd>
+            </div>
+          </dl>
+
+          {office.isHeadOffice && (
+            <div class="contact-office__legal">
+              <p>{content.legalLabel}</p>
+              <strong>{siteConfig.legalName}</strong>
+              <dl>
+                <div><dt>ИНН</dt><dd>{siteConfig.legalDetails.inn}</dd></div>
+                <div><dt>КПП</dt><dd>{siteConfig.legalDetails.kpp}</dd></div>
+                <div><dt>ОГРН</dt><dd>{siteConfig.legalDetails.ogrn}</dd></div>
+              </dl>
+            </div>
+          )}
+        </div>
+
+        <div class="contact-office__map">
+          <iframe
+            class="contact-office__map-frame"
+            title={office.map.title[locale]}
+            src={office.map.embedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

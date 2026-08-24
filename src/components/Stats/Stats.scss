@@ -1,0 +1,93 @@
+@use '../../styles/helpers' as *;
+
+.stats {
+  padding-top: fluid(150, 80);
+
+  &__body {
+    margin-top: fluid(32, 24);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(16);
+  }
+
+  @include tablet-above {
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card--wells {
+      width: calc(50% - rem(8));
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+  }
+
+  @include laptop-above {
+    &__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-areas:
+        '. wells .'
+        'tests drilling cement'
+        'samples drilling-deviations cement-deviations';
+    }
+
+    .stat-card--wells { width: auto; grid-area: wells; justify-self: stretch; }
+    .stat-card--tests { grid-area: tests; }
+    .stat-card--drilling { grid-area: drilling; }
+    .stat-card--cement { grid-area: cement; }
+    .stat-card--samples { grid-area: samples; }
+    .stat-card--drilling-deviations { grid-area: drilling-deviations; }
+    .stat-card--cement-deviations { grid-area: cement-deviations; }
+  }
+}
+
+.stat-card {
+  display: flex;
+  min-height: fluid(180, 140);
+  padding: fluid(24, 16);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dark);
+  background: var(--color-surface);
+  border: rem(1) solid var(--color-accent);
+  border-radius: fluid(16, 12);
+  box-shadow: 0 rem(8) rem(24) color-mix(in srgb, var(--color-accent) 15%, transparent);
+  text-align: center;
+
+  &__value {
+    color: var(--color-accent);
+    font-family: var(--font-family-accent);
+    font-size: fluid(58, 36);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__label {
+    font-size: fluid(24, 15);
+    line-height: 1.45;
+  }
+
+  &__percentage {
+    display: inline-flex;
+    min-width: rem(64);
+    min-height: rem(28);
+    margin-top: rem(10);
+    padding-inline: rem(10);
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface));
+    border: rem(1) solid color-mix(in srgb, var(--color-accent) 38%, transparent);
+    border-radius: rem(999);
+    font-size: fluid(22, 15);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+}

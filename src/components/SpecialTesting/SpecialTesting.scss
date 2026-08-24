@@ -1,0 +1,107 @@
+@use '../../styles/helpers' as *;
+
+.special-testing {
+  padding-block: fluid(108, 64);
+  background: var(--color-surface);
+
+  &__inner {
+    margin-top: fluid(48, 28);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border-radius: fluid(24, 18);
+    color: var(--color-white);
+    background: var(--color-dark-900);
+    box-shadow: 0 rem(24) rem(70) rgba(23, 31, 34, 0.14);
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    min-height: fluid(270, 220);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: fluid(28, 18);
+    align-content: start;
+    padding: fluid(46, 28);
+    transition: background-color var(--transition-duration);
+
+    &:nth-child(odd) {
+      border-right: rem(1) solid rgba(255, 255, 255, 0.13);
+    }
+
+    &:nth-child(-n + 2) {
+      border-bottom: rem(1) solid rgba(255, 255, 255, 0.13);
+    }
+
+    @include hover {
+      background: rgba(255, 255, 255, 0.035);
+    }
+  }
+
+  &__number {
+    padding-top: rem(4);
+    color: var(--color-accent);
+    font-family: var(--font-family-accent);
+    font-size: fluid(21, 17);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  &__content {
+    display: grid;
+    gap: fluid(24, 16);
+
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h3 {
+      max-width: 30ch;
+      color: var(--color-white);
+      font-family: var(--font-family-accent);
+      font-size: fluid(28, 20);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 62ch;
+      color: #c5cacc;
+      font-size: fluid(18, 15);
+      line-height: 1.6;
+    }
+  }
+
+  @include tablet {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__item {
+      min-height: 0;
+
+      &:nth-child(odd) {
+        border-right: 0;
+      }
+
+      &:not(:last-child) {
+        border-bottom: rem(1) solid rgba(255, 255, 255, 0.13);
+      }
+    }
+  }
+
+  @include mobile-s {
+    &__item {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,0 +1,49 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { videoTourContent } from './videoTour.data';
+import { withBase } from '../../utils/paths';
+import './VideoTour.scss';
+
+interface Props {
+  locale?: Locale;
+  id?: string;
+  title?: string;
+  caption?: string;
+  source?: string;
+  persistKey?: string;
+}
+
+const {
+  locale = 'ru',
+  id = 'tour',
+  title,
+  caption,
+  source = '/video/Hero-Video-fixed.mp4?tour=1',
+  persistKey = 'video-tour-player',
+} = Astro.props;
+const content = videoTourContent[locale];
+const sectionTitle = title ?? content.title;
+const sectionCaption = caption ?? content.caption;
+const titleId = `${id}-title`;
+---
+
+<section class="video-tour" id={id} aria-labelledby={titleId}>
+  <SectionHeader id={titleId} title={sectionTitle} />
+
+  <div class="video-tour__body container">
+    <figure class="video-tour__player">
+      <video
+        class="video-tour__video"
+        transition:persist={persistKey}
+        controls
+        playsinline
+        preload="metadata"
+      >
+        <source src={withBase(source)} type="video/mp4" />
+        {content.fallback}
+      </video>
+      <figcaption class="video-tour__caption">{sectionCaption}</figcaption>
+    </figure>
+  </div>
+</section>

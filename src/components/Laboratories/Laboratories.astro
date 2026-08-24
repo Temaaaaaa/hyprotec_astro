@@ -1,0 +1,105 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import { laboratoriesContent } from './laboratories.data';
+import './Laboratories.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = laboratoriesContent[locale];
+const total = content.groups.length;
+---
+
+<section
+  class="laboratories"
+  id="laboratories"
+  aria-label={content.sectionLabel}
+  tabindex="-1"
+  data-laboratories
+>
+  <div class="laboratories__inner container">
+    <header class="laboratories__header">
+      <button
+        class="laboratories__arrow"
+        type="button"
+        aria-label={content.previousLabel}
+        data-laboratories-previous
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="m11 6-6 6 6 6"></path>
+        </svg>
+      </button>
+
+      <div class="laboratories__titles" aria-live="polite" aria-atomic="true">
+        {content.groups.map((group, index) => (
+          <h2
+            class:list={['laboratories__title', index === 0 && 'is-active']}
+            hidden={index !== 0}
+            data-laboratories-title
+          >
+            {group.title}
+          </h2>
+        ))}
+      </div>
+
+      <button
+        class="laboratories__arrow"
+        type="button"
+        aria-label={content.nextLabel}
+        data-laboratories-next
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
+
+      <p class="laboratories__counter" aria-hidden="true">
+        <span data-laboratories-current>01</span>
+        <span>/</span>
+        <span>{String(total).padStart(2, '0')}</span>
+      </p>
+    </header>
+
+    <div class="laboratories__rule" aria-hidden="true"></div>
+
+    <div class="laboratories__panels">
+      {content.groups.map((group, groupIndex) => (
+        <div
+          class:list={['laboratories__panel', groupIndex === 0 && 'is-active']}
+          hidden={groupIndex !== 0}
+          data-laboratories-panel
+        >
+          <ul class="laboratories__grid">
+            {group.cards.map((card, cardIndex) => (
+              <li class="laboratory-card" style={`--card-index: ${cardIndex}`}>
+                <div class="laboratory-card__media">
+                  <img
+                    src={withBase(card.image)}
+                    alt=""
+                    width="520"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="laboratory-card__body">
+                  <h3>{card.title}</h3>
+                  {card.note && <p>{card.note}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import './Laboratories.client';
+</script>

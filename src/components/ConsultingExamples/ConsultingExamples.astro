@@ -1,0 +1,100 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { consultingExamplesContent } from './consultingExamples.data';
+import './ConsultingExamples.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = consultingExamplesContent[locale];
+const total = content.items.length;
+---
+
+<section class="consulting-examples" id="examples" aria-labelledby="consulting-examples-title" data-examples-gallery>
+  <SectionHeader id="consulting-examples-title" title={content.title} />
+
+  <div class="consulting-examples__inner container">
+    <div class="consulting-examples__stage" aria-label={content.galleryLabel} aria-live="polite">
+      {content.items.map((item, index) => (
+        <figure class="consulting-examples__slide" data-gallery-slide hidden={index !== 0}>
+          <button
+            class="consulting-examples__image-button"
+            type="button"
+            aria-label={`${content.openLabel}: ${item.title}`}
+            data-gallery-open
+          >
+            <img
+              src={withBase(item.image)}
+              alt={item.title}
+              width={item.width}
+              height={item.height}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <span class="consulting-examples__expand" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
+            </span>
+          </button>
+          <figcaption>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="consulting-examples__navigation">
+      <div class="consulting-examples__controls">
+        <button type="button" aria-label={content.previousLabel} data-gallery-previous disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
+        </button>
+        <p><span data-gallery-current>01</span> / {String(total).padStart(2, '0')}</p>
+        <button type="button" aria-label={content.nextLabel} data-gallery-next>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
+        </button>
+      </div>
+
+      <div class="consulting-examples__thumbs" aria-label={content.galleryLabel}>
+        {content.items.map((item, index) => (
+          <button
+            type="button"
+            aria-label={`${content.exampleLabel(index + 1, total)}: ${item.title}`}
+            aria-current={index === 0 ? 'true' : undefined}
+            data-gallery-thumb
+          >
+            <img src={withBase(item.image)} alt="" width={item.width} height={item.height} loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <dialog class="gallery-lightbox" aria-label={content.galleryLabel} data-gallery-dialog>
+    <div class="gallery-lightbox__shell">
+      <header class="gallery-lightbox__header">
+        <p data-lightbox-title></p>
+        <div class="gallery-lightbox__tools">
+          <button type="button" aria-label={content.zoomOutLabel} data-lightbox-zoom-out>−</button>
+          <button type="button" aria-label={content.resetZoomLabel} data-lightbox-reset>
+            <span data-lightbox-zoom>100%</span>
+          </button>
+          <button type="button" aria-label={content.zoomInLabel} data-lightbox-zoom-in>+</button>
+          <button class="gallery-lightbox__close" type="button" aria-label={content.closeLabel} data-lightbox-close>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+          </button>
+        </div>
+      </header>
+      <div class="gallery-lightbox__viewport" data-lightbox-viewport>
+        <img src="" alt="" data-lightbox-image />
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import './ConsultingExamples.client';
+</script>

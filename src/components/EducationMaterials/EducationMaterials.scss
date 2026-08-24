@@ -1,0 +1,120 @@
+@use '../../styles/helpers' as *;
+
+.education-materials {
+  padding-block: fluid(108, 64) fluid(142, 82);
+  overflow: hidden;
+  background: var(--color-surface);
+
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, rem(520)));
+    gap: fluid(70, 28);
+    justify-content: center;
+    align-items: start;
+    margin-top: fluid(58, 34);
+  }
+
+  &__item {
+    margin: 0;
+
+    &:first-child {
+      transform: translateY(fluid(54, 0));
+    }
+
+    figcaption {
+      display: flex;
+      gap: rem(16);
+      align-items: center;
+      margin-bottom: rem(16);
+      color: var(--color-dark);
+
+      span {
+        color: var(--color-accent);
+        font-size: rem(14);
+        font-weight: 750;
+        letter-spacing: 0.08em;
+      }
+
+      strong {
+        font-size: rem(23);
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__image-link {
+    display: block;
+    position: relative;
+    padding: fluid(14, 9);
+    background: var(--color-surface);
+    border: rem(1) solid color-mix(in srgb, var(--color-dark) 12%, transparent);
+    border-radius: fluid(24, 17);
+    box-shadow: 0 rem(20) rem(54) rgba(23, 31, 34, 0.11);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: fluid(16, 11);
+    }
+
+    @include hover {
+      border-color: color-mix(in srgb, var(--color-accent) 42%, transparent);
+      box-shadow: 0 rem(28) rem(64) rgba(23, 31, 34, 0.16);
+      transform: translateY(rem(-7));
+
+      .education-materials__open {
+        color: var(--color-white);
+        background: var(--color-accent);
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  &__open {
+    display: grid;
+    position: absolute;
+    top: fluid(30, 20);
+    right: fluid(30, 20);
+    width: rem(48);
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--color-white);
+    background: rgba(20, 20, 20, 0.72);
+    border: rem(1) solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    backdrop-filter: blur(rem(8));
+    transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+
+    svg {
+      width: rem(24);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  @include mobile {
+    &__gallery {
+      grid-template-columns: minmax(0, rem(520));
+    }
+
+    &__item:first-child {
+      transform: none;
+    }
+
+    &__item figcaption strong {
+      font-size: rem(19);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__image-link,
+    &__open {
+      transition: none;
+    }
+  }
+}

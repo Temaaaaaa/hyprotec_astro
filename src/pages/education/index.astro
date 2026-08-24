@@ -1,0 +1,20 @@
+---
+import ServicePageLayout from '../../layouts/ServicePageLayout.astro';
+import EducationTraining from '../../components/EducationTraining/EducationTraining.astro';
+import EducationCourse from '../../components/EducationCourse/EducationCourse.astro';
+import EducationMaterials from '../../components/EducationMaterials/EducationMaterials.astro';
+import EducationRecommendation from '../../components/EducationRecommendation/EducationRecommendation.astro';
+import EducationLicense from '../../components/EducationLicense/EducationLicense.astro';
+import EducationGallery from '../../components/EducationGallery/EducationGallery.astro';
+import Contacts from '../../components/Contacts/Contacts.astro';
+---
+
+<ServicePageLayout page="education" locale="ru" showPageNavigation={false}>
+  <EducationTraining locale="ru" />
+  <EducationCourse locale="ru" />
+  <EducationMaterials locale="ru" />
+  <EducationRecommendation locale="ru" />
+  <EducationLicense locale="ru" />
+  <EducationGallery locale="ru" />
+  <Contacts locale="ru" />
+</ServicePageLayout>

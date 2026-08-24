@@ -1,0 +1,55 @@
+---
+import type { TcoSummaryContent } from './tco.types';
+
+interface Props {
+  content: TcoSummaryContent;
+}
+
+const { content } = Astro.props;
+---
+
+<div class="tco-summary">
+  <div class="tco-summary__copy">
+    <p class="tco-summary__eyebrow">{content.eyebrow}</p>
+    <p>
+      {content.introBefore}<strong>{content.introBrands}</strong>{content.introAfter}
+    </p>
+    {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <p class="tco-summary__callout">{content.callout}</p>
+  </div>
+
+  <figure class="equipment-mix" aria-labelledby="equipment-mix-title" aria-describedby="equipment-mix-description">
+    <figcaption>
+      <h3 class="equipment-mix__title" id="equipment-mix-title">{content.chartTitle}</h3>
+      <p class="visually-hidden" id="equipment-mix-description">{content.chartDescription}</p>
+    </figcaption>
+
+    <ul class="equipment-mix__legend" aria-label={content.chartDescription}>
+      <li><span class="equipment-mix__swatch equipment-mix__swatch--american" aria-hidden="true"></span>{content.americanLabel}</li>
+      <li><span class="equipment-mix__swatch equipment-mix__swatch--domestic" aria-hidden="true"></span>{content.domesticLabel}</li>
+    </ul>
+
+    <div class="equipment-mix__years">
+      {content.mix.map((item) => (
+        <div class="equipment-mix__year">
+          <h4>{item.year}</h4>
+          <p class="visually-hidden">
+            {content.americanLabel}: {item.american}%. {content.domesticLabel}: {item.domestic}%.
+          </p>
+          <div class="equipment-mix__bar" aria-hidden="true">
+            {item.american > 0 && (
+              <span class="equipment-mix__segment equipment-mix__segment--american" style={`--mix-size: ${item.american}%`}>
+                {item.american}%
+              </span>
+            )}
+            {item.domestic > 0 && (
+              <span class="equipment-mix__segment equipment-mix__segment--domestic" style={`--mix-size: ${item.domestic}%`}>
+                {item.domestic}%
+              </span>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </figure>
+</div>

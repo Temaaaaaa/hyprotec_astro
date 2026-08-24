@@ -1,0 +1,39 @@
+---
+import type { PageHeroContent } from '../../types/page';
+import './PageHero.scss';
+
+interface Props {
+  content: PageHeroContent;
+  id?: string;
+}
+
+const { content, id = 'page-title' } = Astro.props;
+---
+
+<section
+  class:list={[
+    'page-hero',
+    content.tone === 'accent' && 'page-hero--accent',
+    content.height === 'viewport' && 'page-hero--viewport',
+    content.showRule === false && 'page-hero--without-rule',
+  ]}
+  aria-labelledby={id}
+>
+  <img
+    class="page-hero__image"
+    src={content.image}
+    alt={content.imageAlt ?? ''}
+    style={content.imagePosition ? `object-position: ${content.imagePosition}` : undefined}
+    width="1920"
+    height="1080"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="page-hero__shade" aria-hidden="true"></div>
+  <div class="page-hero__content container">
+    {content.eyebrow && <p class="page-hero__eyebrow">{content.eyebrow}</p>}
+    <h1 class="page-hero__title" id={id}>{content.title}</h1>
+    {content.subtitle && <p class="page-hero__subtitle">{content.subtitle}</p>}
+  </div>
+</section>

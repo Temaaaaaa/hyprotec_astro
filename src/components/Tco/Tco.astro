@@ -1,0 +1,131 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import TcoSummary from './TcoSummary.astro';
+import { tcoContent } from './tco.data';
+import './Tco.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = tcoContent[locale];
+const numberFormatter = new Intl.NumberFormat(locale === 'ru' ? 'ru-RU' : 'en-US');
+const totals = content.products.map((product) =>
+  content.metrics.reduce((sum, metric) => sum + product.values[metric.key], 0),
+);
+const chartMaximum = Math.max(...totals);
+const formatCost = (value: number) => `${numberFormatter.format(value)} ${content.currency}`;
+---
+
+<section class="tco" id="tco" aria-labelledby="tco-title">
+  <SectionHeader id="tco-title" title={content.title} subtitle={content.period} />
+
+  <div class="tco__body container">
+    <div class="tco__comparison">
+      <div class="tco-table" role="region" aria-label={content.tableLabel} tabindex="0">
+        <table class="tco-table__grid">
+          <caption class="visually-hidden">{content.tableCaption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{content.metricHeading}</th>
+              {content.products.map((product) => <th scope="col">{product.name}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {content.metrics.map((metric) => (
+              <tr>
+                <th scope="row">{metric.label}</th>
+                {content.products.map((product) => <td>{formatCost(product.values[metric.key])}</td>)}
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">{content.totalLabel}</th>
+              {totals.map((total) => <td>{formatCost(total)}</td>)}
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <figure class="tco-chart" aria-labelledby="tco-chart-title" aria-describedby="tco-chart-description">
+        <figcaption>
+          <h3 class="tco-chart__title" id="tco-chart-title">{content.chartTitle}</h3>
+          <p class="visually-hidden" id="tco-chart-description">{content.chartDescription}</p>
+        </figcaption>
+
+        <ul class="tco-chart__legend" aria-label={content.legendLabel}>
+          {content.metrics.map((metric) => (
+            <li>
+              <span class:list={['tco-chart__swatch', `tco-chart__swatch--${metric.key}`]} aria-hidden="true"></span>
+              {metric.label}
+            </li>
+          ))}
+        </ul>
+
+        <div class="tco-chart__products">
+          {content.products.map((product, productIndex) => (
+            <div class="tco-chart__product">
+              <div class="tco-chart__product-heading">
+                <h4>{product.shortName}</h4>
+                <strong>{formatCost(totals[productIndex])}</strong>
+              </div>
+              <div class="tco-chart__track">
+                {content.metrics.map((metric) => {
+                  const value = product.values[metric.key];
+                  const size = (value / chartMaximum) * 100;
+
+                  return (
+                    <span
+                      class:list={['tco-chart__segment', `tco-chart__segment--${metric.key}`]}
+                      style={`--segment-size: ${size}%`}
+                      role="img"
+                      aria-label={`${metric.label}: ${formatCost(value)}`}
+                      title={`${metric.label}: ${formatCost(value)}`}
+                    ></span>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </figure>
+    </div>
+
+    <ul class="tco__notes" aria-label={content.notesLabel}>
+      {content.notes.map((note) => (
+        <li>
+          <span class="tco__check" aria-hidden="true">✓</span>
+          <span>{note}</span>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="tco__cards" aria-label={content.cardsLabel}>
+      {content.cards.map((card) => (
+        <li>
+          <a
+            class="tco-card"
+            href={card.href}
+            target={card.external ? '_blank' : undefined}
+            rel={card.external ? 'noopener noreferrer' : undefined}
+          >
+            <img class="tco-card__image" src={card.image} alt="" loading="lazy" decoding="async" />
+            <span class="tco-card__shade" aria-hidden="true"></span>
+            <span class="tco-card__content">
+              <h3 class="tco-card__title">{card.title}</h3>
+              <span class="tco-card__more">
+                {content.moreLabel}<span aria-hidden="true"> →</span>
+              </span>
+              {card.external && <span class="visually-hidden"> ({content.externalLinkLabel})</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <TcoSummary content={content.summary} />
+  </div>
+</section>

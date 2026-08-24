@@ -1,0 +1,36 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import PageHero from '../components/PageHero/PageHero.astro';
+import PageNavigation from '../components/PageNavigation/PageNavigation.astro';
+import type { Locale } from '../i18n/types';
+import type { ServicePageKey } from '../types/page';
+import { getServicePage } from '../config/service-pages';
+import { getLanguageUrls, getRoutePath } from '../config/routes';
+
+interface Props {
+  page: ServicePageKey;
+  locale?: Locale;
+  showPageNavigation?: boolean;
+}
+
+const { page, locale = 'ru', showPageNavigation = true } = Astro.props;
+const definition = getServicePage(page);
+const seo = definition.seo[locale];
+const hero = definition.hero[locale];
+const navigation = definition.navigation[locale];
+const currentPath = getRoutePath(definition.route, locale);
+---
+
+<SiteLayout
+  locale={locale}
+  seo={seo}
+  canonicalPath={currentPath}
+  currentPath={currentPath}
+  languageUrls={getLanguageUrls(definition.route)}
+>
+  <PageHero content={hero} />
+  {showPageNavigation && navigation.length > 1 && (
+    <PageNavigation items={navigation} locale={locale} />
+  )}
+  <slot />
+</SiteLayout>

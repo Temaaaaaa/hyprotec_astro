@@ -1,0 +1,179 @@
+@use '../../styles/helpers' as *;
+
+.education-training {
+  padding-block: fluid(108, 64);
+  overflow: hidden;
+  background: var(--color-surface);
+
+  &__inner {
+    margin-top: fluid(48, 28);
+  }
+
+  &__story {
+    display: grid;
+    grid-template-columns: minmax(rem(360), 0.88fr) minmax(0, 1.12fr);
+    gap: fluid(78, 34);
+    align-items: center;
+  }
+
+  &__copy {
+    position: relative;
+    padding-left: fluid(30, 20);
+    color: var(--color-text);
+    font-size: rem(24);
+    line-height: 1.58;
+
+    &::before {
+      position: absolute;
+      top: rem(7);
+      bottom: rem(7);
+      left: 0;
+      width: rem(3);
+      content: '';
+      background: var(--color-accent);
+      border-radius: rem(4);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    p + p {
+      margin-top: fluid(28, 20);
+    }
+  }
+
+  &__visual {
+    position: relative;
+    margin: 0;
+
+    &::before {
+      position: absolute;
+      z-index: 0;
+      right: rem(-18);
+      bottom: rem(-18);
+      width: 44%;
+      height: 52%;
+      content: '';
+      background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+      border-radius: fluid(28, 20);
+    }
+
+    img {
+      display: block;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: fluid(26, 18);
+      box-shadow: 0 rem(22) rem(58) rgba(23, 31, 34, 0.14);
+    }
+  }
+
+  &__visual-mark {
+    position: absolute;
+    z-index: 2;
+    right: fluid(24, 16);
+    bottom: fluid(22, 14);
+    padding: rem(8) rem(12);
+    color: var(--color-white);
+    font-size: rem(12);
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    background: rgba(19, 26, 29, 0.72);
+    border: rem(1) solid rgba(255, 255, 255, 0.2);
+    border-radius: rem(999);
+    backdrop-filter: blur(rem(8));
+  }
+
+  &__results {
+    margin-top: fluid(60, 42);
+    padding: fluid(34, 24);
+    background: var(--color-surface);
+    border: rem(1) solid color-mix(in srgb, var(--color-dark) 9%, transparent);
+    border-radius: fluid(24, 18);
+    box-shadow: 0 rem(14) rem(40) rgba(23, 31, 34, 0.07);
+  }
+
+  &__lead {
+    max-width: rem(930);
+    margin: 0;
+    color: var(--color-dark);
+    font-size: rem(28);
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  &__outcomes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 fluid(48, 24);
+    margin: fluid(30, 22) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: fluid(18, 13);
+      align-items: start;
+      padding-block: fluid(22, 17);
+      color: var(--color-text);
+      font-size: rem(23);
+      line-height: 1.5;
+      border-top: rem(1) solid color-mix(in srgb, var(--color-dark) 10%, transparent);
+    }
+  }
+
+  &__number {
+    display: grid;
+    width: rem(38);
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--color-accent);
+    font-size: rem(13);
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface));
+    border: rem(1) solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+    border-radius: 50%;
+  }
+
+  @include tablet {
+    &__story {
+      grid-template-columns: 1fr;
+    }
+
+    &__copy {
+      max-width: rem(880);
+    }
+  }
+
+  @include mobile {
+    &__copy {
+      font-size: rem(19);
+    }
+
+    &__lead {
+      font-size: rem(22);
+    }
+
+    &__outcomes {
+      grid-template-columns: 1fr;
+    }
+
+    &__outcomes li {
+      font-size: rem(18);
+    }
+
+    &__results {
+      padding-inline: rem(18);
+    }
+
+    &__visual::before {
+      right: rem(-10);
+      bottom: rem(-10);
+    }
+  }
+}

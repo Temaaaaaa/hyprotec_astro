@@ -1,0 +1,128 @@
+@use '../../styles/helpers' as *;
+
+.mud-benefits {
+  padding-block: fluid(108, 64);
+  background: var(--color-surface);
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(rem(330), 0.68fr) minmax(0, 1.32fr);
+    gap: fluid(82, 36);
+    align-items: start;
+    margin-top: fluid(52, 30);
+  }
+
+  &__statement {
+    position: sticky;
+    top: fluid(100, 76);
+    padding: fluid(34, 24) 0 fluid(34, 24) fluid(34, 24);
+    border-left: rem(4) solid var(--color-accent);
+
+    p {
+      display: grid;
+      gap: rem(10);
+      margin: fluid(24, 18) 0 0;
+    }
+
+    strong {
+      max-width: 14ch;
+      color: var(--color-dark);
+      font-family: var(--font-family-accent);
+      font-size: fluid(45, 31);
+      font-weight: 650;
+      line-height: 1.08;
+    }
+
+    p > span {
+      max-width: 24ch;
+      color: var(--color-text);
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+  }
+
+  &__statement-mark {
+    color: var(--color-accent);
+    font-size: rem(14);
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 fluid(42, 24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: rem(38) 1fr;
+      gap: rem(15);
+      align-items: start;
+      min-height: fluid(126, 100);
+      padding-block: fluid(25, 20);
+      color: var(--color-text);
+      font-size: rem(23);
+      line-height: 1.48;
+      border-top: rem(1) solid color-mix(in srgb, var(--color-dark) 13%, transparent);
+      transition: color 0.2s ease, padding-left 0.25s ease;
+
+      &:nth-last-child(-n + 2) {
+        border-bottom: rem(1) solid color-mix(in srgb, var(--color-dark) 13%, transparent);
+      }
+
+      @include hover {
+        padding-left: rem(7);
+        color: var(--color-dark);
+      }
+    }
+  }
+
+  &__number {
+    padding-top: rem(4);
+    color: var(--color-accent);
+    font-size: rem(13);
+    font-weight: 750;
+    letter-spacing: 0.08em;
+  }
+
+  @include tablet {
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+
+    &__statement {
+      position: static;
+      max-width: rem(760);
+    }
+  }
+
+  @include mobile {
+    &__statement p > span {
+      font-size: rem(19);
+    }
+
+    &__list {
+      grid-template-columns: 1fr;
+    }
+
+    &__list li {
+      min-height: auto;
+      font-size: rem(18);
+    }
+
+    &__list li:nth-last-child(2) {
+      border-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__list li {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,50 @@
+---
+import type { Locale } from '../../i18n/types';
+import { heroContent } from './hero.data';
+import { withBase } from '../../utils/paths';
+import './Hero.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = heroContent[locale];
+---
+
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <video
+    class="hero__video"
+    transition:persist="hero-background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-hidden="true"
+  >
+    <source src={withBase('/video/Hero-Video-fixed.mp4')} type="video/mp4" />
+  </video>
+
+  <div class="hero__inner container">
+    <h1 class="hero__title" id="hero-title">
+      <img class="hero__logo" src={withBase('/images/brand/hyprotec-logo-white.svg')} alt="HYPROTEC" />
+    </h1>
+
+    <p
+      class="hero__subtitle"
+      data-hero-typewriter
+      data-phrases={JSON.stringify(content.phrases)}
+    >
+      {content.phrases[0]}
+    </p>
+
+    <div class="hero__actions">
+      <a class="hero__button button" href="#services-section">{content.servicesLabel}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './Hero.client';
+</script>

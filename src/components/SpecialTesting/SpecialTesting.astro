@@ -1,0 +1,33 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { specialTestingContent } from './specialTesting.data';
+import './SpecialTesting.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = specialTestingContent[locale];
+---
+
+<section class="special-testing" id="special-testing" aria-labelledby="special-testing-title">
+  <SectionHeader id="special-testing-title" title={content.title} />
+
+  <div class="special-testing__inner container">
+    <ol class="special-testing__grid">
+      {content.items.map((item, index) => (
+        <li class="special-testing__item">
+          <span class="special-testing__number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div class="special-testing__content">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

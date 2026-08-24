@@ -1,0 +1,141 @@
+@use '../../styles/helpers' as *;
+
+.footer {
+  margin-top: rem(50);
+  padding-block: rem(32);
+  color: var(--color-gray-300);
+  background-color: var(--color-text);
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: rem(48);
+    row-gap: rem(12);
+  }
+
+  &__brand {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    row-gap: rem(12);
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    column-gap: rem(8);
+    text-decoration: none;
+
+    img,
+    svg {
+      display: block;
+      width: auto;
+      height: rem(20);
+    }
+  }
+
+  &__copyright {
+    margin: 0;
+    color: var(--color-gray-400);
+    font-size: rem(14);
+    line-height: 1.5;
+  }
+
+  &__menu {
+    min-width: rem(160);
+  }
+
+  &__menu-title {
+    display: block;
+    margin-bottom: rem(12);
+    color: var(--color-white);
+    font-size: rem(14);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  &__menu-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    row-gap: rem(10);
+  }
+
+  &__menu-item {
+    min-width: 0;
+  }
+
+  &__menu-link {
+    position: relative;
+    display: inline-block;
+    padding-block: rem(2);
+    color: var(--color-white);
+    font-size: rem(16);
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color var(--transition-duration) ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: rem(2);
+      background-color: var(--color-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition-duration) ease;
+    }
+
+    &[aria-current='page']::after {
+      transform: scaleX(1);
+    }
+  }
+
+  @include mobile-above {
+    @media (hover: hover) and (pointer: fine) {
+      &__menu-link:hover,
+      &__menu-link:focus-visible {
+        color: var(--color-accent);
+      }
+
+      &__menu-link:hover::after,
+      &__menu-link:focus-visible::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  @include laptop {
+    &__body {
+      column-gap: rem(32);
+    }
+  }
+
+  @include mobile {
+    padding-block: rem(24);
+
+    &__body {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: rem(20);
+    }
+
+    &__menu {
+      min-width: 0;
+    }
+
+    &__menu-link {
+      font-size: rem(18);
+
+      @media (hover: none) and (pointer: coarse) {
+        &:active::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+}

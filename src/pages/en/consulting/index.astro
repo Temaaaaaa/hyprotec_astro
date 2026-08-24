@@ -1,0 +1,12 @@
+---
+import ServicePageLayout from '../../../layouts/ServicePageLayout.astro';
+import ConsultingCementing from '../../../components/ConsultingCementing/ConsultingCementing.astro';
+import ConsultingExamples from '../../../components/ConsultingExamples/ConsultingExamples.astro';
+import Contacts from '../../../components/Contacts/Contacts.astro';
+---
+
+<ServicePageLayout page="consulting" locale="en" showPageNavigation={false}>
+  <ConsultingCementing locale="en" />
+  <ConsultingExamples locale="en" />
+  <Contacts locale="en" />
+</ServicePageLayout>

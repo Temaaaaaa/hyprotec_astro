@@ -1,0 +1,215 @@
+@use '../../styles/helpers' as *;
+
+.card-carousel {
+  padding-block: fluid(108, 64);
+  overflow: hidden;
+  background: var(--color-surface);
+
+  &__body {
+    margin-top: fluid(36, 24);
+  }
+
+  &__viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:focus-visible {
+      border-radius: rem(20);
+      outline: rem(2) solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+      outline-offset: rem(4);
+    }
+  }
+
+  &__track {
+    display: grid;
+    grid-auto-columns: calc((100% - #{rem(40)}) / 3);
+    grid-auto-flow: column;
+    gap: rem(20);
+    margin: 0;
+    padding: rem(2);
+    list-style: none;
+  }
+
+  &__slide {
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  &__navigation {
+    display: flex;
+    min-height: rem(48);
+    margin-top: fluid(24, 18);
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__dots {
+    display: flex;
+    gap: rem(8);
+    align-items: center;
+  }
+
+  &__dot {
+    width: rem(8);
+    height: rem(8);
+    padding: 0;
+    background: var(--color-gray-300);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+
+    &[aria-current='true'] {
+      width: rem(28);
+      background: var(--color-accent);
+      border-radius: rem(8);
+    }
+
+    &:focus-visible {
+      outline: rem(2) solid var(--color-accent);
+      outline-offset: rem(3);
+    }
+  }
+
+  &__controls {
+    display: flex;
+    gap: rem(10);
+  }
+
+  &__button {
+    display: grid;
+    width: fluid(48, 44);
+    aspect-ratio: 1;
+    padding: 0;
+    place-items: center;
+    color: var(--color-dark);
+    background: var(--color-surface);
+    border: rem(1) solid var(--color-gray-300);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+
+    svg {
+      width: rem(21);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @include hover {
+      color: var(--color-white);
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    &:focus-visible {
+      outline: rem(2) solid var(--color-accent);
+      outline-offset: rem(3);
+    }
+
+    &:disabled {
+      color: var(--color-gray-300);
+      background: transparent;
+      cursor: default;
+    }
+  }
+
+  @include tablet {
+    &__track {
+      grid-auto-columns: calc((100% - #{rem(16)}) / 2);
+      gap: rem(16);
+    }
+  }
+
+  @include mobile {
+    &__track {
+      grid-auto-columns: 100%;
+      gap: rem(12);
+    }
+  }
+}
+
+.carousel-card {
+  display: flex;
+  min-height: fluid(310, 280);
+  height: 100%;
+  padding: fluid(30, 22);
+  flex-direction: column;
+  color: var(--color-dark);
+  background: var(--color-surface);
+  border: rem(1) solid color-mix(in srgb, var(--color-dark) 11%, transparent);
+  border-radius: fluid(20, 16);
+  box-shadow: 0 rem(8) rem(24) rgba(25, 31, 34, 0.055);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+  @include hover {
+    border-color: color-mix(in srgb, var(--color-accent) 42%, transparent);
+    box-shadow: 0 rem(14) rem(34) rgba(25, 31, 34, 0.09);
+    transform: translateY(rem(-3));
+  }
+
+  &__icon {
+    display: grid;
+    width: fluid(64, 56);
+    aspect-ratio: 1;
+    margin-bottom: fluid(34, 26);
+    place-items: center;
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface-raised));
+    border: rem(1) solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+    border-radius: rem(18);
+
+    svg {
+      width: 58%;
+      height: 58%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+
+      * {
+        fill: none;
+        stroke: currentColor;
+      }
+    }
+  }
+
+  &__title {
+    max-width: 22ch;
+    margin: 0 0 rem(14);
+    color: var(--color-dark);
+    font-family: var(--font-family-accent);
+    font-size: fluid(23, 20);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__text {
+    margin: 0;
+    color: var(--color-text);
+    font-size: fluid(17, 15);
+    line-height: 1.52;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-carousel__viewport {
+    scroll-behavior: auto;
+  }
+
+  .carousel-card,
+  .card-carousel__dot,
+  .card-carousel__button {
+    transition: none;
+  }
+}

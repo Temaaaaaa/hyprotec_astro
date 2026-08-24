@@ -1,0 +1,14 @@
+---
+import ServicePageLayout from '../../../layouts/ServicePageLayout.astro';
+import SupervisingOverview from '../../../components/SupervisingOverview/SupervisingOverview.astro';
+import SupervisingBenefits from '../../../components/SupervisingBenefits/SupervisingBenefits.astro';
+import SupervisingServices from '../../../components/SupervisingServices/SupervisingServices.astro';
+import Contacts from '../../../components/Contacts/Contacts.astro';
+---
+
+<ServicePageLayout page="supervising" locale="en" showPageNavigation={false}>
+  <SupervisingOverview locale="en" />
+  <SupervisingBenefits locale="en" />
+  <SupervisingServices locale="en" />
+  <Contacts locale="en" />
+</ServicePageLayout>

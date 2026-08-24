@@ -1,0 +1,52 @@
+---
+import type { Locale } from '../i18n/types';
+import type { PageSeo } from '../types/page';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/Hero/Hero.astro';
+import About from '../components/About/About.astro';
+import VideoTour from '../components/VideoTour/VideoTour.astro';
+import Features from '../components/Features/Features.astro';
+import Stats from '../components/Stats/Stats.astro';
+import Values from '../components/Values/Values.astro';
+import Services from '../components/Services/Services.astro';
+import Equipment from '../components/Equipment/Equipment.astro';
+import Tco from '../components/Tco/Tco.astro';
+import Trust from '../components/Trust/Trust.astro';
+import Contacts from '../components/Contacts/Contacts.astro';
+import HomeMotion from '../components/HomeMotion/HomeMotion.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const seo = {
+  ru: {
+    title: 'HYPROTEC — лабораторные испытания и нефтесервисные технологии',
+    description:
+      'HYPROTEC — лабораторные испытания цементных и буровых растворов, оборудование и сервис для нефтегазовых компаний.',
+  },
+  en: {
+    title: 'HYPROTEC — Laboratory Testing and Oilfield Technologies',
+    description:
+      'HYPROTEC provides independent laboratory testing, oilfield technology consulting, equipment, and service for the oil and gas industry.',
+  },
+} satisfies Record<Locale, PageSeo>;
+---
+
+<SiteLayout locale={locale} seo={seo[locale]}>
+  <HomeMotion>
+    <Hero locale={locale} />
+    <About locale={locale} />
+    <VideoTour locale={locale} />
+    <Features locale={locale} />
+    <Stats locale={locale} />
+    <Values locale={locale} />
+    <Services locale={locale} />
+    <Equipment locale={locale} />
+    <Tco locale={locale} />
+    <Trust locale={locale} />
+    <Contacts locale={locale} />
+  </HomeMotion>
+</SiteLayout>

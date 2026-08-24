@@ -1,0 +1,153 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import './MudVisionGallery.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const title = locale === 'ru' ? 'Медиагалерея MudVisionRT' : 'MudVisionRT media gallery';
+const labels = locale === 'ru'
+  ? {
+      carousel: 'Фотографии MudVisionRT',
+      previous: 'Предыдущая фотография',
+      next: 'Следующая фотография',
+      open: 'Открыть фотографию на весь экран',
+      close: 'Закрыть полноэкранный просмотр',
+      photo: 'MudVisionRT — фотография',
+    }
+  : {
+      carousel: 'MudVisionRT photos',
+      previous: 'Previous photo',
+      next: 'Next photo',
+      open: 'Open photo in full screen',
+      close: 'Close full-screen view',
+      photo: 'MudVisionRT — photo',
+    };
+
+const images = [
+  ['01', 1600, 624],
+  ['02', 1560, 4000],
+  ['03', 1452, 2031],
+  ['04', 1600, 624],
+  ['05', 1600, 1067],
+  ['07', 1600, 1067],
+  ['08', 1600, 1067],
+  ['09', 1600, 1200],
+  ['10', 1600, 1200],
+  ['11', 1600, 1200],
+  ['12', 1600, 717],
+  ['13', 1600, 803],
+  ['15', 1600, 1200],
+  ['16', 1600, 1200],
+] as const;
+
+const gallery = images.map(([fileNumber, width, height], index) => ({
+  src: withBase(`/images/monitoring/gallery/mudvisionrt-gallery-${fileNumber}.jpg`),
+  width,
+  height,
+  alt: `${labels.photo} ${index + 1}`,
+}));
+---
+
+<section class="mud-gallery" id="media-gallery" aria-labelledby="mud-gallery-title" data-mud-gallery>
+  <SectionHeader id="mud-gallery-title" title={title} />
+
+  <div class="mud-gallery__inner container">
+    <div class="mud-gallery__toolbar">
+      <p class="mud-gallery__counter" aria-live="polite">
+        <span data-gallery-current>01</span>
+        <span aria-hidden="true">/</span>
+        <span>{String(gallery.length).padStart(2, '0')}</span>
+      </p>
+
+      <div class="mud-gallery__controls">
+        <button type="button" aria-label={labels.previous} data-gallery-previous>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
+        </button>
+        <button type="button" aria-label={labels.next} data-gallery-next>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="mud-gallery__stage"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={labels.carousel}
+      tabindex="0"
+      data-gallery-stage
+    >
+      {gallery.map((image, index) => (
+        <figure
+          class="mud-gallery__slide"
+          aria-hidden={index === 0 ? 'false' : 'true'}
+          data-gallery-slide
+          data-gallery-src={image.src}
+          data-gallery-alt={image.alt}
+          data-active={index === 0 ? 'true' : undefined}
+        >
+          <img
+            class="mud-gallery__blur"
+            src={index === 0 ? image.src : undefined}
+            data-gallery-lazy-src={image.src}
+            alt=""
+            aria-hidden="true"
+            width={image.width}
+            height={image.height}
+          />
+          <img
+            class="mud-gallery__image"
+            src={index === 0 ? image.src : undefined}
+            data-gallery-lazy-src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+          />
+        </figure>
+      ))}
+
+      <button class="mud-gallery__expand" type="button" aria-label={labels.open} data-gallery-expand>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5H5v4M15 5h4v4M9 19H5v-4M15 19h4v-4" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mud-gallery__thumbnails" aria-label={labels.carousel} data-gallery-thumbnails>
+      {gallery.map((image, index) => (
+        <button
+          type="button"
+          aria-label={`${labels.photo} ${index + 1}`}
+          aria-current={index === 0 ? 'true' : undefined}
+          data-gallery-thumbnail
+        >
+          <img
+            src={image.src}
+            alt=""
+            aria-hidden="true"
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <dialog class="mud-gallery__dialog" aria-label={labels.carousel} data-gallery-dialog>
+    <button class="mud-gallery__close" type="button" aria-label={labels.close} data-gallery-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+    <img src="" alt="" data-gallery-dialog-image />
+  </dialog>
+</section>
+
+<script>
+  import './MudVisionGallery.client';
+</script>

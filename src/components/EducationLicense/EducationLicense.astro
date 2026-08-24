@@ -1,0 +1,64 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import './EducationLicense.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const title = locale === 'ru' ? 'Образовательная лицензия' : 'Education license';
+const openLabel = locale === 'ru' ? 'Открыть страницу лицензии' : 'Open license page';
+const pages = [
+  {
+    image: '/images/education/training-license-01.jpg',
+    alt: locale === 'ru' ? 'Первая страница образовательной лицензии HYPROTEC' : 'First page of the HYPROTEC education license',
+    width: 584,
+    height: 826,
+  },
+  {
+    image: '/images/education/training-license-02.jpg',
+    alt: locale === 'ru' ? 'Вторая страница образовательной лицензии HYPROTEC' : 'Second page of the HYPROTEC education license',
+    width: 1215,
+    height: 1720,
+  },
+];
+---
+
+<section class="education-license" id="license" aria-labelledby="education-license-title">
+  <SectionHeader id="education-license-title" title={title} />
+
+  <div class="education-license__inner container">
+    <div class="education-license__spread">
+      {pages.map((page, index) => {
+        const image = withBase(page.image);
+
+        return (
+          <a
+            class="education-license__page"
+            href={image}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${openLabel} ${index + 1}`}
+          >
+            <img
+              src={image}
+              alt={page.alt}
+              width={page.width}
+              height={page.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="education-license__open" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 5H5v4M15 5h4v4M9 19H5v-4M15 19h4v-4" />
+              </svg>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

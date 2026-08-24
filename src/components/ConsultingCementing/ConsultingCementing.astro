@@ -1,0 +1,42 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { consultingCementingContent } from './consultingCementing.data';
+import './ConsultingCementing.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = consultingCementingContent[locale];
+---
+
+<section class="consulting-cementing" id="cementing" aria-labelledby="consulting-cementing-title">
+  <SectionHeader id="consulting-cementing-title" title={content.title} />
+
+  <div class="consulting-cementing__inner container">
+    <ol class="consulting-cementing__list">
+      {content.items.map((item, index) => (
+        <li class="consulting-cementing__item">
+          <span class="consulting-cementing__number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ol>
+
+    <figure class="consulting-cementing__visual">
+      <img
+        src={withBase('/images/consulting/consulting-workstation.jpg')}
+        alt={content.imageAlt}
+        width="927"
+        height="850"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>

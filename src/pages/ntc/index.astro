@@ -1,0 +1,16 @@
+---
+import ServicePageLayout from '../../layouts/ServicePageLayout.astro';
+import NtcOutfit from '../../components/NtcOutfit/NtcOutfit.astro';
+import Laboratories from '../../components/Laboratories/Laboratories.astro';
+import SpecialTesting from '../../components/SpecialTesting/SpecialTesting.astro';
+import NtcServices from '../../components/NtcServices/NtcServices.astro';
+import Contacts from '../../components/Contacts/Contacts.astro';
+---
+
+<ServicePageLayout page="ntc" locale="ru" showPageNavigation={false}>
+  <NtcOutfit locale="ru" />
+  <Laboratories locale="ru" />
+  <SpecialTesting locale="ru" />
+  <NtcServices locale="ru" />
+  <Contacts locale="ru" />
+</ServicePageLayout>

@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import FeatureIcon from './FeatureIcon.astro';
+import { featuresContent } from './features.data';
+import './Features.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = featuresContent[locale];
+---
+
+<section class="features" id="features" aria-labelledby="features-title">
+  <SectionHeader id="features-title" title={content.title} />
+
+  <div class="features__body container">
+    <ul class="features__list">
+      {content.items.map((item) => (
+        <li class="feature-card">
+          <div class="feature-card__icon">
+            <FeatureIcon name={item.icon} />
+          </div>
+          <h3 class="feature-card__title">{item.title}</h3>
+          <p class="feature-card__text">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

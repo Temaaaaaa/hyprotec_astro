@@ -1,0 +1,53 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { trustContent } from './trust.data';
+import './Trust.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = trustContent[locale];
+---
+
+<section class="trust" id="clients" aria-labelledby="trust-title">
+  <SectionHeader
+    id="trust-title"
+    title={content.title}
+    subtitle={content.subtitle}
+    subtitleLayout="stacked"
+  />
+
+  <div class="trust__body">
+    <div class="trust__marquee" role="region" aria-label={content.marqueeLabel} tabindex="0">
+      <div class="trust__track">
+        <ul class="trust__list">
+          {content.clients.map((client, index) => (
+            <li class="trust-card">
+              <span class="trust-card__logo">
+                <img
+                  src={client.image}
+                  alt={client.name}
+                  loading={index < 7 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <ul class="trust__list" aria-hidden="true">
+          {content.clients.map((client) => (
+            <li class="trust-card">
+              <span class="trust-card__logo">
+                <img src={client.image} alt="" loading="lazy" decoding="async" />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

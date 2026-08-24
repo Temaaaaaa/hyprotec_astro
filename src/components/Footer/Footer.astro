@@ -1,0 +1,58 @@
+---
+import type { Locale } from '../../i18n/types';
+import { footerContent } from './footer.data';
+import { withBase } from '../../utils/paths';
+import './Footer.scss';
+
+interface Props {
+  locale?: Locale;
+  currentPath?: string;
+}
+
+const {
+  locale = 'ru',
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const content = footerContent[locale];
+const normalizePath = (path: string) => {
+  const pathname = new URL(path, Astro.site).pathname;
+  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+};
+const normalizedCurrentPath = normalizePath(currentPath);
+const isCurrent = (href: string) => !href.includes('#') && normalizePath(href) === normalizedCurrentPath;
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__body">
+      <div class="footer__brand">
+        <a class="footer__logo" href={content.homeHref} aria-label={content.homeLabel}>
+          <img src={withBase('/images/brand/hyprotec-logo.svg')} alt="HYPROTEC" width="300" height="50" />
+        </a>
+
+        <p class="footer__copyright">
+          <span aria-hidden="true">©</span>{' '}
+          {content.copyright}
+        </p>
+      </div>
+
+      <nav class="footer__menu" aria-label={content.menuLabel}>
+        <span class="footer__menu-title">{content.menuTitle}</span>
+        <ul class="footer__menu-list">
+          {content.links.map((link) => (
+            <li class="footer__menu-item">
+              <a
+                class="footer__menu-link"
+                href={link.href}
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

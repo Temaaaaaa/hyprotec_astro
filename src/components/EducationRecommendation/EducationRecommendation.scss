@@ -1,0 +1,88 @@
+@use '../../styles/helpers' as *;
+
+.education-recommendation {
+  padding-block: fluid(108, 64);
+  overflow: hidden;
+  background: var(--color-surface);
+
+  &__inner {
+    display: grid;
+    margin-top: fluid(52, 30);
+    place-items: center;
+  }
+
+  &__document {
+    display: block;
+    position: relative;
+    width: min(100%, rem(900));
+    padding: fluid(18, 9);
+    background: var(--color-surface);
+    border: rem(1) solid color-mix(in srgb, var(--color-dark) 13%, transparent);
+    border-radius: fluid(24, 16);
+    box-shadow: 0 rem(24) rem(70) rgba(23, 31, 34, 0.13);
+    transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &::before {
+      position: absolute;
+      z-index: -1;
+      top: fluid(34, 18);
+      right: rem(-18);
+      bottom: fluid(34, 18);
+      width: rem(44);
+      content: '';
+      border: rem(2) solid color-mix(in srgb, var(--color-accent) 42%, transparent);
+      border-left: 0;
+      border-radius: 0 rem(24) rem(24) 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: fluid(15, 10);
+    }
+
+    @include hover {
+      border-color: color-mix(in srgb, var(--color-accent) 42%, transparent);
+      box-shadow: 0 rem(32) rem(82) rgba(23, 31, 34, 0.17);
+      transform: translateY(rem(-6));
+
+      .education-recommendation__open {
+        background: var(--color-accent);
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  &__open {
+    display: grid;
+    position: absolute;
+    top: fluid(38, 20);
+    right: fluid(38, 20);
+    width: rem(52);
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--color-white);
+    background: rgba(20, 20, 20, 0.74);
+    border: rem(1) solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    backdrop-filter: blur(rem(8));
+    transition: background-color 0.25s ease, transform 0.25s ease;
+
+    svg {
+      width: rem(25);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__document,
+    &__open {
+      transition: none;
+    }
+  }
+}

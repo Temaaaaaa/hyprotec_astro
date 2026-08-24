@@ -1,0 +1,28 @@
+---
+import './SectionHeader.scss';
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  subtitleLayout?: 'inline' | 'stacked';
+}
+
+const { id, title, subtitle, subtitleLayout = 'inline' } = Astro.props;
+---
+
+<header class="section-header">
+  <div class="section-header__inner container">
+    <h2
+      class:list={[
+        'section-header__title',
+        subtitle && subtitleLayout === 'stacked' && 'section-header__title--stacked',
+      ]}
+      id={id}
+    >
+      {title}
+      {subtitle && <>{' '}<span class="section-header__subtitle">{subtitle}</span></>}
+    </h2>
+    <div class="section-header__rule" aria-hidden="true"></div>
+  </div>
+</header>

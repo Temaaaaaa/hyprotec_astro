@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../../i18n/types';
+import AccordionSection from '../AccordionSection/AccordionSection.astro';
+import { supervisingServicesContent } from './supervisingServices.data';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = supervisingServicesContent[locale];
+---
+
+<AccordionSection
+  id="offering"
+  title={content.title}
+  listLabel={content.listLabel}
+  items={content.items}
+  tone="white"
+/>

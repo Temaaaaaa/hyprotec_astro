@@ -1,0 +1,82 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import './EducationMaterials.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = locale === 'ru'
+  ? {
+      title: 'Интенсивное обучение = профессиональная работа',
+      openLabel: 'Открыть изображение в полном размере',
+      materials: [
+        {
+          label: 'Домашнее задание',
+          image: '/images/education/homework-materials.webp',
+          alt: 'Обложка домашнего задания курса по буровым растворам',
+        },
+        {
+          label: 'Рабочая тетрадь',
+          image: '/images/education/training-workbook.png',
+          alt: 'Обложка рабочей тетради курса по буровым растворам',
+        },
+      ],
+    }
+  : {
+      title: 'Intensive training = professional performance',
+      openLabel: 'Open the full-size image',
+      materials: [
+        {
+          label: 'Homework materials',
+          image: '/images/education/homework-materials.webp',
+          alt: 'Drilling fluids course homework cover',
+        },
+        {
+          label: 'Course workbook',
+          image: '/images/education/training-workbook.png',
+          alt: 'Drilling fluids course workbook cover',
+        },
+      ],
+    };
+---
+
+<section class="education-materials" id="materials" aria-labelledby="education-materials-title">
+  <SectionHeader id="education-materials-title" title={content.title} />
+
+  <div class="education-materials__gallery container">
+    {content.materials.map((material, index) => (
+      <figure class="education-materials__item">
+        <figcaption>
+          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <strong>{material.label}</strong>
+        </figcaption>
+
+        <a
+          class="education-materials__image-link"
+          href={withBase(material.image)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${content.openLabel}: ${material.label}`}
+        >
+          <img
+            src={withBase(material.image)}
+            alt={material.alt}
+            width="520"
+            height="673"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="education-materials__open" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 5H5v4M15 5h4v4M9 19H5v-4M15 19h4v-4" />
+            </svg>
+          </span>
+        </a>
+      </figure>
+    ))}
+  </div>
+</section>

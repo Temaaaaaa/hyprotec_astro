@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { mudVisionValueContent } from './mudVisionValue.data';
+import './MudVisionValue.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = mudVisionValueContent[locale];
+---
+
+<section class="mud-value" id="value" aria-labelledby="mud-value-title">
+  <SectionHeader id="mud-value-title" title={content.title} />
+
+  <div class="mud-value__inner container">
+    <p class="mud-value__subtitle">{content.subtitle}</p>
+
+    <ol class="mud-value__grid">
+      {content.items.map((item, index) => (
+        <li>
+          <span class="mud-value__number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <p>{item}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

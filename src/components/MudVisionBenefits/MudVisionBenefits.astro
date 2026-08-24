@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { mudVisionBenefitsContent } from './mudVisionBenefits.data';
+import './MudVisionBenefits.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = mudVisionBenefitsContent[locale];
+---
+
+<section class="mud-benefits" id="benefits" aria-labelledby="mud-benefits-title">
+  <SectionHeader id="mud-benefits-title" title={content.title} />
+
+  <div class="mud-benefits__layout container">
+    <aside class="mud-benefits__statement">
+      <span class="mud-benefits__statement-mark" aria-hidden="true">MudVisionRT®</span>
+      <p>
+        <strong>{content.statementLead}</strong>
+        <span>{content.statementText}</span>
+      </p>
+    </aside>
+
+    <ol class="mud-benefits__list">
+      {content.benefits.map((benefit, index) => (
+        <li>
+          <span class="mud-benefits__number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span>{benefit}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

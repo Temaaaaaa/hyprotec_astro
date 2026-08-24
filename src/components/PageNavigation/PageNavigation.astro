@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../../i18n/types';
+import type { PageNavigationItem } from '../../types/page';
+import './PageNavigation.scss';
+
+interface Props {
+  items: readonly PageNavigationItem[];
+  locale?: Locale;
+}
+
+const { items, locale = 'ru' } = Astro.props;
+const label = locale === 'ru' ? 'Навигация по странице' : 'On-page navigation';
+---
+
+<nav class="page-navigation" aria-label={label}>
+  <div class="page-navigation__scroll container">
+    <ul class="page-navigation__list">
+      {items.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,50 @@
+---
+import type { Locale } from '../../i18n/types';
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { educationCourseContent } from './educationCourse.data';
+import './EducationCourse.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = educationCourseContent[locale];
+---
+
+<section class="education-course" id="courses" aria-labelledby="education-course-title">
+  <SectionHeader id="education-course-title" title={content.title} />
+
+  <div class="education-course__layout container">
+    <aside class="education-course__visual-column">
+      <figure class="education-course__visual">
+        <img
+          src={withBase('/images/education/training-course-01.png')}
+          alt={content.imageAlt}
+          width="1680"
+          height="1260"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </aside>
+
+    <div class="education-course__program">
+      <h3>{content.contentsTitle}</h3>
+
+      <ol class="education-course__topics">
+        {content.topics.map((topic, index) => (
+          <li>
+            <span class="education-course__topic-number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span>{topic}</span>
+          </li>
+        ))}
+      </ol>
+
+      <p class="education-course__note">{content.note}</p>
+    </div>
+  </div>
+</section>

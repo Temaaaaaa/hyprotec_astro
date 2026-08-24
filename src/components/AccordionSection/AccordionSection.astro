@@ -1,0 +1,56 @@
+---
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import type { AccordionSectionItem } from './accordionSection.types';
+import './AccordionSection.scss';
+
+interface Props {
+  id: string;
+  title: string;
+  listLabel: string;
+  items: readonly AccordionSectionItem[];
+  tone?: 'white' | 'soft';
+}
+
+const { id, title, listLabel, items, tone = 'soft' } = Astro.props;
+---
+
+<section
+  class:list={['accordion-section', `accordion-section--${tone}`]}
+  id={id}
+  aria-labelledby={`${id}-title`}
+>
+  <SectionHeader id={`${id}-title`} title={title} />
+
+  <div class="accordion-section__inner container">
+    <div class="accordion-section__list" aria-label={listLabel} data-accordion-section>
+      {items.map((item, index) => (
+        <details class="accordion-section__item">
+          <summary class="accordion-section__summary">
+            <span class="accordion-section__number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3>{item.title}</h3>
+            <span class="accordion-section__control" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="accordion-section__reveal">
+            <div class="accordion-section__reveal-inner">
+              <div class="accordion-section__body">
+                <p>{item.description}</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import './AccordionSection.client';
+</script>

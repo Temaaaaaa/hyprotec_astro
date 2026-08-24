@@ -1,0 +1,166 @@
+@use '../../styles/helpers' as *;
+
+.calibration-overview {
+  padding-block: fluid(108, 64);
+  background: var(--color-surface);
+
+  &__inner {
+    margin-top: fluid(48, 28);
+  }
+
+  &__main {
+    display: grid;
+    grid-template-columns: minmax(rem(360), 0.82fr) minmax(0, 1.18fr);
+    gap: fluid(76, 36);
+    align-items: center;
+  }
+
+  &__copy {
+    color: var(--color-text);
+    font-size: rem(22);
+    line-height: 1.65;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__visual {
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-gray-300);
+    border-radius: fluid(24, 18);
+    box-shadow: 0 rem(20) rem(55) rgba(23, 31, 34, 0.12);
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @include hover {
+      img {
+        transform: scale(1.018);
+      }
+    }
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: fluid(20, 14);
+    margin: fluid(54, 34) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      position: relative;
+      min-height: fluid(230, 180);
+      padding: fluid(30, 22);
+      align-content: start;
+      background: var(--color-surface);
+      border: rem(1) solid color-mix(in srgb, var(--color-dark) 9%, transparent);
+      border-radius: fluid(20, 16);
+      box-shadow: 0 rem(12) rem(34) rgba(23, 31, 34, 0.065);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+      &::before {
+        position: absolute;
+        top: 0;
+        right: fluid(26, 20);
+        left: fluid(26, 20);
+        height: rem(3);
+        content: '';
+        background: var(--color-accent);
+        border-radius: 0 0 rem(4) rem(4);
+        transform: scaleX(0.28);
+        transform-origin: left;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @include hover {
+        border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
+        box-shadow: 0 rem(18) rem(44) rgba(23, 31, 34, 0.1);
+        transform: translateY(rem(-4));
+
+        &::before {
+          transform: scaleX(1);
+        }
+      }
+    }
+
+    p {
+      margin: fluid(22, 16) 0 0;
+      color: var(--color-dark);
+      font-size: fluid(18, 16);
+      line-height: 1.55;
+    }
+  }
+
+  &__fact-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__check {
+    display: grid;
+    width: rem(38);
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--color-white);
+    background: var(--color-accent);
+    border-radius: 50%;
+
+    svg {
+      width: rem(21);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__fact-number {
+    color: color-mix(in srgb, var(--color-dark) 28%, transparent);
+    font-size: rem(14);
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+
+  @include tablet {
+    &__main {
+      grid-template-columns: 1fr;
+    }
+
+    &__copy {
+      max-width: rem(820);
+    }
+
+    &__facts {
+      grid-template-columns: 1fr;
+    }
+
+    &__facts li {
+      min-height: auto;
+    }
+  }
+
+  @include mobile {
+    &__copy {
+      font-size: fluid(20, 17);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__visual img,
+    &__facts li,
+    &__facts li::before {
+      transition: none;
+    }
+  }
+}

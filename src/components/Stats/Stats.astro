@@ -1,0 +1,60 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { statsContent } from './stats.data';
+import './Stats.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = statsContent[locale];
+const numberFormatter = new Intl.NumberFormat(locale === 'ru' ? 'ru-RU' : 'en-US');
+---
+
+<section
+  class="stats"
+  id="lab-stats"
+  aria-labelledby="lab-stats-title"
+  data-stats
+  data-locale={locale}
+>
+  <SectionHeader id="lab-stats-title" title={content.title} />
+
+  <div class="stats__body container">
+    <ul class="stats__list" aria-label={content.listLabel}>
+      {content.items.map((item) => {
+        const accessibleLabel = `${numberFormatter.format(item.value)} ${item.label}${item.percentage ? `, ${item.percentage}%` : ''}`;
+
+        return (
+          <li class:list={['stat-card', `stat-card--${item.area}`]}>
+            <span class="visually-hidden">{accessibleLabel}</span>
+            <strong
+              class="stat-card__value"
+              data-counter-value={item.value}
+              aria-hidden="true"
+            >
+              {numberFormatter.format(item.value)}
+            </strong>
+            <span class="stat-card__label" aria-hidden="true">{item.label}</span>
+            {item.percentage && (
+              <span
+                class="stat-card__percentage"
+                data-counter-value={item.percentage}
+                data-counter-suffix="%"
+                aria-hidden="true"
+              >
+                {item.percentage}%
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import './Stats.client';
+</script>

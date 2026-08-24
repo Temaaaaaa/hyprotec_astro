@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../../i18n/types';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { mudVisionChallengesContent } from './mudVisionChallenges.data';
+import './MudVisionChallenges.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+const content = mudVisionChallengesContent[locale];
+---
+
+<section class="mud-challenges" id="challenges" aria-labelledby="mud-challenges-title">
+  <SectionHeader id="mud-challenges-title" title={content.title} />
+
+  <div class="mud-challenges__list container">
+    {content.items.map((item, index) => (
+      <article class="mud-challenges__item">
+        <div class="mud-challenges__meta" aria-hidden="true">
+          <span class="mud-challenges__number">{String(index + 1).padStart(2, '0')}</span>
+          <span class="mud-challenges__icon">
+            {item.icon === 'control' && (
+              <svg viewBox="0 0 32 32">
+                <path d="M5 9h22M5 16h22M5 23h22M11 6v6M22 13v6M14 20v6" />
+              </svg>
+            )}
+            {item.icon === 'people' && (
+              <svg viewBox="0 0 32 32">
+                <path d="M16 16a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM7 26c.8-4.5 3.8-7 9-7s8.2 2.5 9 7M6 10a3.5 3.5 0 0 0 1 6.9M26 10a3.5 3.5 0 0 1-1 6.9" />
+              </svg>
+            )}
+            {item.icon === 'data' && (
+              <svg viewBox="0 0 32 32">
+                <path d="M5 25V7M5 25h22M9 20l5-6 4 3 7-9M22 8h3v3" />
+              </svg>
+            )}
+          </span>
+        </div>
+
+        <h3>{item.title}</h3>
+        <p>{item.description}</p>
+      </article>
+    ))}
+  </div>
+</section>
