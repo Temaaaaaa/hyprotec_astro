@@ -7,6 +7,7 @@ import MudVisionBenefits from '../../components/MudVisionBenefits/MudVisionBenef
 import MudVisionValue from '../../components/MudVisionValue/MudVisionValue.astro';
 import MudVisionGallery from '../../components/MudVisionGallery/MudVisionGallery.astro';
 import Contacts from '../../components/Contacts/Contacts.astro';
+import { videoAssets } from '../../config/media';
 ---
 
 <ServicePageLayout page="mudvisionrt" locale="ru" showPageNavigation={false}>
@@ -15,7 +16,8 @@ import Contacts from '../../components/Contacts/Contacts.astro';
     id="overview"
     title="Анимационная презентация MudVisionRT"
     caption="Визуализация функционала системы мониторинга параметров бурового раствора"
-    source="/video/Hyprotec-Master-fixed.mp4"
+    source={videoAssets.mudVisionPresentation}
+    poster={videoAssets.mudVisionPoster}
     persistKey="mudvisionrt-presentation"
   />
   <MudVisionChallenges locale="ru" />

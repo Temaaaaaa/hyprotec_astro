@@ -1,4 +1,4 @@
-const MOBILE_QUERY = '(max-width: 770.98px)';
+const MOBILE_QUERY = '(max-width: 1320.98px)';
 const LANGUAGE_SCROLL_KEY = 'hyprotec:language-scroll-position';
 
 interface LanguageScrollState {
@@ -118,9 +118,60 @@ class HeaderController {
     return this.overlay.classList.contains('is-active');
   }
 
-  get submenuItems() {
-    return this.root.querySelectorAll<HTMLElement>('[data-header-submenu-item]');
+  get serviceMenus() {
+    return this.root.querySelectorAll<HTMLDetailsElement>('[data-header-services]');
   }
+
+  closeServiceMenus() {
+    this.serviceMenus.forEach((menu) => {
+      menu.open = false;
+    });
+  }
+
+  onServicePointerEnter = (event: PointerEvent) => {
+    if (this.mobileMedia.matches || event.pointerType === 'touch') return;
+
+    const menu = event.currentTarget;
+    if (menu instanceof HTMLDetailsElement) {
+      menu.open = true;
+    }
+  };
+
+  onServicePointerLeave = (event: PointerEvent) => {
+    if (this.mobileMedia.matches || event.pointerType === 'touch') return;
+
+    const menu = event.currentTarget;
+    if (menu instanceof HTMLDetailsElement) {
+      menu.open = false;
+    }
+  };
+
+  onServiceFocusOut = (event: FocusEvent) => {
+    if (this.mobileMedia.matches) return;
+
+    const menu = event.currentTarget;
+    if (
+      menu instanceof HTMLDetailsElement
+      && !(event.relatedTarget instanceof Node && menu.contains(event.relatedTarget))
+    ) {
+      menu.open = false;
+    }
+  };
+
+  onServiceTriggerClick = (event: MouseEvent) => {
+    if (this.mobileMedia.matches) return;
+
+    // On desktop the trigger only exposes the menu; it is never a section link.
+    event.preventDefault();
+    const trigger = event.currentTarget;
+    const menu = trigger instanceof Element
+      ? trigger.closest<HTMLDetailsElement>('[data-header-services]')
+      : null;
+
+    if (menu) {
+      menu.open = true;
+    }
+  };
 
   openPanel() {
     this.overlay.classList.add('is-active');
@@ -137,8 +188,7 @@ class HeaderController {
     document.documentElement.classList.remove('is-lock');
     this.burger.setAttribute('aria-expanded', 'false');
     this.burger.setAttribute('aria-label', this.burger.dataset.openLabel ?? 'Open menu');
-    this.closeAllSubmenus();
-
+    this.closeServiceMenus();
     if (this.mobileMedia.matches) {
       this.overlay.inert = true;
     }
@@ -146,32 +196,6 @@ class HeaderController {
     if (restoreFocus) {
       this.burger.focus();
     }
-  }
-
-  closeAllSubmenus(except?: HTMLElement) {
-    this.submenuItems.forEach((item) => {
-      if (item === except) return;
-      this.setSubmenuState(item, false);
-    });
-  }
-
-  setSubmenuState(item: HTMLElement, open: boolean) {
-    item.classList.toggle('is-open', open);
-    item
-      .querySelectorAll<HTMLElement>('[data-header-submenu-trigger]')
-      .forEach((trigger) => trigger.setAttribute('aria-expanded', String(open)));
-
-    const toggle = item.querySelector<HTMLButtonElement>('[data-header-submenu-toggle]');
-    if (toggle) {
-      const label = open ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
-      if (label) toggle.setAttribute('aria-label', label);
-    }
-  }
-
-  toggleSubmenu(item: HTMLElement) {
-    const willOpen = !item.classList.contains('is-open');
-    this.closeAllSubmenus(willOpen ? item : undefined);
-    this.setSubmenuState(item, willOpen);
   }
 
   syncViewportState = () => {
@@ -197,37 +221,25 @@ class HeaderController {
     const target = event.target;
     if (!(target instanceof Element)) return;
 
-    const submenuToggle = target.closest<HTMLElement>('[data-header-submenu-toggle]');
-    if (submenuToggle && this.root.contains(submenuToggle)) {
-      event.preventDefault();
-      const item = submenuToggle.closest<HTMLElement>('[data-header-submenu-item]');
-      if (item) this.toggleSubmenu(item);
-      return;
-    }
-
-    const submenuTrigger = target.closest<HTMLElement>('[data-header-submenu-trigger]');
-    if (submenuTrigger && this.root.contains(submenuTrigger) && this.mobileMedia.matches) {
-      event.preventDefault();
-      const item = submenuTrigger.closest<HTMLElement>('[data-header-submenu-item]');
-      if (item) this.toggleSubmenu(item);
-      return;
-    }
-
     const navigationLink = target.closest<HTMLAnchorElement>('[data-header-navigation-link]');
-    if (navigationLink && this.root.contains(navigationLink) && this.isPanelOpen) {
-      if (navigationLink.matches('[data-language-switch]') && this.scrollStateBeforePanel) {
-        const nextUrl = new URL(navigationLink.href, window.location.href);
-        if (nextUrl.pathname !== window.location.pathname) {
-          storeLanguageScrollState(this.scrollStateBeforePanel);
+    if (navigationLink && this.root.contains(navigationLink)) {
+      this.closeServiceMenus();
+
+      if (this.isPanelOpen) {
+        if (navigationLink.matches('[data-language-switch]') && this.scrollStateBeforePanel) {
+          const nextUrl = new URL(navigationLink.href, window.location.href);
+          if (nextUrl.pathname !== window.location.pathname) {
+            storeLanguageScrollState(this.scrollStateBeforePanel);
+          }
         }
+        this.scrollStateBeforePanel = undefined;
+        this.closePanel();
       }
-      this.scrollStateBeforePanel = undefined;
-      this.closePanel();
       return;
     }
 
-    if (!target.closest('[data-header-submenu-item]')) {
-      this.closeAllSubmenus();
+    if (!target.closest('[data-header-services]')) {
+      this.closeServiceMenus();
     }
   };
 
@@ -236,13 +248,21 @@ class HeaderController {
 
     const shouldRestoreFocus = this.isPanelOpen;
     this.closePanel({ restoreFocus: shouldRestoreFocus });
-    this.closeAllSubmenus();
+    this.closeServiceMenus();
   };
 
   bindEvents() {
     const { signal } = this.abortController;
 
     this.burger.addEventListener('click', this.onBurgerClick, { signal });
+    this.serviceMenus.forEach((menu) => {
+      menu.addEventListener('pointerenter', this.onServicePointerEnter, { signal });
+      menu.addEventListener('pointerleave', this.onServicePointerLeave, { signal });
+      menu.addEventListener('focusout', this.onServiceFocusOut, { signal });
+      menu.querySelector('summary')?.addEventListener('click', this.onServiceTriggerClick, {
+        signal,
+      });
+    });
     document.addEventListener('click', this.onDocumentClick, { signal });
     document.addEventListener('keydown', this.onKeydown, { signal });
     this.mobileMedia.addEventListener('change', this.syncViewportState, { signal });

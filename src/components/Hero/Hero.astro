@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../../i18n/types';
 import { heroContent } from './hero.data';
+import { videoAssets } from '../../config/media';
 import { withBase } from '../../utils/paths';
 import './Hero.scss';
 
@@ -23,7 +24,7 @@ const content = heroContent[locale];
     preload="metadata"
     aria-hidden="true"
   >
-    <source src={withBase('/video/Hero-Video-fixed.mp4')} type="video/mp4" />
+    <source src={withBase(videoAssets.heroBackground)} type="video/mp4" />
   </video>
 
   <div class="hero__inner container">

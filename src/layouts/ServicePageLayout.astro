@@ -27,6 +27,7 @@ const currentPath = getRoutePath(definition.route, locale);
   canonicalPath={currentPath}
   currentPath={currentPath}
   languageUrls={getLanguageUrls(definition.route)}
+  headerNavigation={navigation}
 >
   <PageHero content={hero} />
   {showPageNavigation && navigation.length > 1 && (

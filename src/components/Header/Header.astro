@@ -1,6 +1,7 @@
 ---
 import { headerNavigation } from './header.data';
 import type { Locale } from './header.types';
+import type { PageNavigationItem } from '../../types/page';
 import { findRouteByPath, getLanguageUrls } from '../../config/routes';
 import { getRoutePath } from '../../config/routes';
 import { withBase } from '../../utils/paths';
@@ -10,12 +11,14 @@ interface Props {
   locale?: Locale;
   currentPath?: string;
   languageUrls?: Partial<Record<Locale, string>>;
+  pageNavigation?: readonly PageNavigationItem[];
 }
 
 const {
   locale = 'ru',
   currentPath = Astro.url.pathname,
   languageUrls = {},
+  pageNavigation,
 } = Astro.props;
 
 const navigation = headerNavigation[locale];
@@ -23,13 +26,15 @@ const currentRoute = findRouteByPath(currentPath);
 const resolvedLanguageUrls: Partial<Record<Locale, string>> = currentRoute
   ? getLanguageUrls(currentRoute)
   : {};
-const servicesId = `header-services-${locale}`;
 const normalizedCurrentPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
 const normalizePath = (href: string) => {
   const pathname = new URL(href, Astro.site).pathname;
   return pathname.endsWith('/') ? pathname : `${pathname}/`;
 };
 const isCurrent = (href: string) => !href.includes('#') && normalizePath(href) === normalizedCurrentPath;
+const sectionLinks = pageNavigation?.length ? pageNavigation : navigation.primaryLinks;
+const leadingLink = sectionLinks[0];
+const trailingLinks = sectionLinks.slice(1);
 
 const languages: Array<{ code: Locale; label: string; href: string }> = [
   { code: 'ru', label: 'RU', href: languageUrls.ru ?? resolvedLanguageUrls.ru ?? getRoutePath('home', 'ru') },
@@ -58,55 +63,42 @@ const languages: Array<{ code: Locale; label: string; href: string }> = [
       <div class="header__overlay" id="header-panel" data-header-overlay>
         <nav class="header__menu" aria-label={navigation.menuLabel}>
           <ul class="header__menu-list">
-            <li class="header__menu-item">
-              <a class="header__menu-link" href={navigation.primaryLinks[0].href} data-header-navigation-link>
-                {navigation.primaryLinks[0].label}
-              </a>
+            {leadingLink && (
+              <li class="header__menu-item">
+                <a
+                  class="header__menu-link"
+                  href={leadingLink.href}
+                  data-header-navigation-link
+                >
+                  {leadingLink.label}
+                </a>
+              </li>
+            )}
+
+            <li class="header__menu-item header__menu-item--services">
+              <details class="header__services" data-header-services>
+                <summary class="header__menu-link header__services-trigger">
+                  {navigation.servicesLabel}
+                  <span class="header__services-caret" aria-hidden="true">⌄</span>
+                </summary>
+                <ul class="header__services-panel" aria-label={navigation.servicesLabel}>
+                  {navigation.serviceLinks.map((link) => (
+                    <li>
+                      <a
+                        class="header__services-link"
+                        href={link.href}
+                        aria-current={isCurrent(link.href) ? 'page' : undefined}
+                        data-header-navigation-link
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </li>
 
-            <li class="header__menu-item header__menu-item--has-submenu" data-header-submenu-item>
-              <a
-                class="header__menu-link"
-                href={`${navigation.homeHref}#services-section`}
-                aria-haspopup="true"
-                aria-expanded="false"
-                data-header-submenu-trigger
-              >
-                {navigation.servicesLabel}
-                <span class="header__submenu-caret" aria-hidden="true">▾</span>
-              </a>
-
-              <button
-                class="header__submenu-toggle visible-mobile"
-                type="button"
-                aria-label={navigation.showServicesLabel}
-                aria-controls={servicesId}
-                aria-expanded="false"
-                data-open-label={navigation.showServicesLabel}
-                data-close-label={navigation.hideServicesLabel}
-                data-header-submenu-trigger
-                data-header-submenu-toggle
-              >
-                <span class="header__submenu-icon" aria-hidden="true"></span>
-              </button>
-
-              <ul class="header__submenu" id={servicesId} aria-label={navigation.servicesLabel}>
-                {navigation.serviceLinks.map((link) => (
-                  <li class="header__submenu-item">
-                    <a
-                      class="header__submenu-link"
-                      href={link.href}
-                      aria-current={isCurrent(link.href) ? 'page' : undefined}
-                      data-header-navigation-link
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-
-            {navigation.primaryLinks.slice(1).map((link) => (
+            {trailingLinks.map((link) => (
               <li class="header__menu-item">
                 <a class="header__menu-link" href={link.href} data-header-navigation-link>
                   {link.label}
@@ -151,7 +143,7 @@ const languages: Array<{ code: Locale; label: string; href: string }> = [
       </div>
 
       <button
-        class="header__burger-button burger-button visible-mobile"
+        class="header__burger-button burger-button"
         type="button"
         aria-label={navigation.openMenuLabel}
         aria-controls="header-panel"

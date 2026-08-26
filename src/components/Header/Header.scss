@@ -1,5 +1,7 @@
 @use '../../styles/helpers' as *;
 
+$header-menu-breakpoint: 1320.98;
+
 .header {
   position: sticky;
   z-index: 100;
@@ -26,11 +28,9 @@
   }
 
   &__overlay {
-    @include mobile-above {
-      display: contents;
-    }
+    display: contents;
 
-    @include mobile {
+    @media (width <= rem($header-menu-breakpoint)) {
       position: fixed;
       inset: 0;
       display: flex;
@@ -62,7 +62,7 @@
       gap: rem(3);
     }
 
-    @include mobile {
+    @media (width <= rem($header-menu-breakpoint)) {
       @include fluid-text(32, 16);
       flex-direction: column;
       row-gap: rem(16);
@@ -93,6 +93,10 @@
       transition: transform var(--transition-duration) ease;
     }
 
+    &[aria-current='page']::after {
+      transform: scaleX(1);
+    }
+
     @include mobile-above {
       @media (hover: hover) and (pointer: fine) {
         &:hover::after,
@@ -116,202 +120,135 @@
   }
 
   &__menu {
-    @include mobile {
+    @media (width <= rem($header-menu-breakpoint)) {
       padding: rem(8) 0;
       font-size: rem(18);
     }
   }
 
-  &__menu-item--has-submenu {
+  &__menu-item--services {
     position: relative;
 
-    @include mobile-above {
-      &:hover,
-      &:focus-within {
-        .header__submenu {
-          opacity: 1;
-          visibility: visible;
-          transform: translateY(0);
-          pointer-events: auto;
-        }
-      }
-    }
-  }
-
-  &__submenu-toggle {
-    &::before,
-    &::after {
-      content: none !important;
-    }
-
-    @include mobile {
-      position: relative;
-      display: grid;
-      flex: 0 0 auto;
-      place-items: center;
-      inline-size: rem(44);
-      block-size: rem(44);
-      margin-left: rem(4);
-      padding: 0;
-      border: 0;
-      background: transparent;
-
-      &:focus-visible {
-        outline: rem(2) dashed var(--color-accent);
-        outline-offset: rem(2);
-      }
-    }
-  }
-
-  &__submenu-icon {
-    position: relative;
-    display: inline-block;
-    inline-size: rem(16);
-    block-size: rem(16);
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      right: 0;
-      left: 0;
+    @media (width <= rem($header-menu-breakpoint)) {
       width: 100%;
-      height: rem(2);
-      background-color: var(--color-dark);
-      transition: transform var(--transition-duration);
-    }
-
-    &::before {
-      transform: translateY(-50%) rotate(90deg);
-    }
-
-    &::after {
-      transform: translateY(-50%);
     }
   }
 
-  &__submenu-caret {
-    margin-left: rem(6);
-    font-size: 0.75em;
-    line-height: 1;
-    vertical-align: middle;
+  &__services {
+    &[open] {
+      .header__services-caret {
+        transform: rotate(180deg);
+      }
 
-    @include mobile {
+      .header__services-panel {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+      }
+    }
+
+    @media (width <= rem($header-menu-breakpoint)) {
+      width: 100%;
+
+      &[open] .header__services-panel {
+        transform: none;
+      }
+    }
+  }
+
+  &__services-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(7);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
       display: none;
     }
-  }
 
-  &__submenu {
-    display: grid;
-    min-inline-size: rem(280);
-    margin: 0;
-    padding: rem(18) rem(10) rem(10);
-    list-style: none;
-    row-gap: rem(6);
-    border-radius: rem(8);
-    background: var(--color-surface);
-    box-shadow: 0 rem(4) rem(20) rgba(0, 0, 0, 0.12);
-    pointer-events: none;
-
-    @include mobile-above {
-      position: absolute;
-      z-index: 10;
-      top: 100%;
-      left: 0;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(rem(6));
-      transition:
-        opacity var(--transition-duration),
-        transform var(--transition-duration),
-        visibility var(--transition-duration);
-    }
-
-    @include mobile {
-      position: static;
-      display: block;
-      overflow: hidden;
+    @media (width <= rem($header-menu-breakpoint)) {
       width: 100%;
-      max-height: 0;
-      margin-top: rem(8);
-      padding-block: 0;
-      border: 0 solid transparent;
-      border-radius: rem(12);
-      box-shadow: none;
-      pointer-events: auto;
-      transition:
-        max-height var(--transition-duration) ease,
-        padding var(--transition-duration) ease,
-        border-color var(--transition-duration) ease,
-        border-width var(--transition-duration) ease;
     }
   }
 
-  &__submenu-link {
-    display: block;
-    padding: rem(10) rem(12);
-    border-radius: rem(8);
+  &__services-caret {
+    display: inline-block;
+    font-size: 0.85em;
+    line-height: 1;
+    transition: transform var(--transition-duration) ease;
+  }
+
+  &__services-panel {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + #{rem(8)});
+    left: 50%;
+    display: grid;
+    min-width: rem(360);
+    margin: 0;
+    padding: rem(10);
+    gap: rem(4);
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
     color: var(--color-dark);
-    font-weight: 500;
-    white-space: nowrap;
+    background: var(--color-surface-raised);
+    border: rem(1) solid var(--color-gray-300);
+    border-radius: rem(14);
+    box-shadow: 0 rem(18) rem(44) rgba(0, 0, 0, 0.18);
+    transform: translate(-50%, rem(8));
+    pointer-events: none;
+    transition:
+      opacity var(--transition-duration) ease,
+      visibility var(--transition-duration) ease,
+      transform var(--transition-duration) ease;
 
-    @include mobile {
-      white-space: normal;
-    }
-
-    @include mobile-above {
-      @media (hover: hover) and (pointer: fine) {
-        &:hover {
-          background-color: var(--color-surface);
-        }
-      }
-    }
-
-    &:focus-visible {
-      outline: rem(2) dashed var(--color-accent);
-      outline-offset: rem(2);
-    }
-  }
-
-  &__menu-item--has-submenu.is-open > &__submenu {
-    @include mobile {
-      @include fluid-text(32, 14);
-      max-height: rem(800);
-      padding: rem(8);
-      border-width: rem(1);
-      border-color: var(--color-gray-300);
-    }
-  }
-
-  &__menu-item--has-submenu.is-open &__submenu-icon {
     &::before {
-      transform: translateY(-50%) rotate(45deg);
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 100%;
+      left: 0;
+      height: rem(10);
     }
 
-    &::after {
-      transform: translateY(-50%) rotate(-45deg);
+    @media (width <= rem($header-menu-breakpoint)) {
+      position: static;
+      min-width: 0;
+      width: 100%;
+      max-height: min(rem(360), 42vh);
+      margin-top: rem(8);
+      overflow-y: auto;
+      opacity: 1;
+      visibility: visible;
+      background: var(--color-surface-raised);
+      box-shadow: none;
+      transform: none;
+      pointer-events: auto;
     }
   }
 
-  @include mobile {
-    &__menu-item--has-submenu {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: rem(8);
-      inline-size: 100%;
+  &__services-link {
+    display: flex;
+    width: 100%;
+    padding: rem(10) rem(12);
+    color: var(--color-dark);
+    border-radius: rem(9);
+    font-size: rem(16);
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
 
-      > .header__menu-link {
-        display: inline-flex;
-        flex: 1 1 auto;
-        align-items: center;
-        min-height: rem(44);
-      }
+    @include hover {
+      color: var(--color-accent);
+      background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    }
 
-      > .header__submenu {
-        flex: 0 0 100%;
-      }
+    &[aria-current='page'] {
+      color: var(--color-accent);
+      background: color-mix(in srgb, var(--color-accent) 10%, transparent);
     }
   }
 
@@ -326,7 +263,7 @@
     font-size: rem(14);
     line-height: 1;
 
-    @include mobile {
+    @media (width <= rem($header-menu-breakpoint)) {
       align-self: flex-start;
       margin-top: rem(12);
     }
@@ -388,7 +325,7 @@
       transform: rotate(8deg);
     }
 
-    @include mobile {
+    @media (width <= rem($header-menu-breakpoint)) {
       position: absolute;
       top: rem(16);
       right: rem(66);
@@ -422,6 +359,14 @@
       transform: scale(1) rotate(0);
     }
   }
+
+  &__burger-button {
+    display: none;
+
+    @media (width <= rem($header-menu-breakpoint)) {
+      display: inline-flex;
+    }
+  }
 }
 
 .logo {
@@ -430,13 +375,17 @@
 
 .burger-button {
   @include square(rem(34));
-  display: inline-flex;
+  display: none;
   flex-direction: column;
   justify-content: space-between;
   padding: rem(8.5) rem(4.25);
   border: 0;
   color: var(--color-dark);
   background-color: transparent;
+
+  @media (width <= rem($header-menu-breakpoint)) {
+    display: inline-flex;
+  }
 
   @include hover {
     color: var(--color-accent);

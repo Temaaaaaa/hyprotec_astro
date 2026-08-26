@@ -13,6 +13,7 @@ Sys_Data_KF/
 .env.*
 !.env.example
 public/fonts/
+/.local-media-backup/
 public/images/reference/
 public/images/mudlabins/
 public/images/news/

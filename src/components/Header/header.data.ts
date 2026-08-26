@@ -15,8 +15,6 @@ export const headerNavigation = {
     openMenuLabel: 'Открыть меню',
     closeMenuLabel: 'Закрыть меню',
     servicesLabel: 'Услуги',
-    showServicesLabel: 'Показать подменю «Услуги»',
-    hideServicesLabel: 'Скрыть подменю «Услуги»',
     primaryLinks: [
       { label: 'О компании', href: getHomeAnchor('ru', 'about') },
       { label: 'Оборудование', href: getHomeAnchor('ru', 'equipment') },
@@ -35,8 +33,6 @@ export const headerNavigation = {
     openMenuLabel: 'Open menu',
     closeMenuLabel: 'Close menu',
     servicesLabel: 'Services',
-    showServicesLabel: 'Show submenu “Services”',
-    hideServicesLabel: 'Hide submenu “Services”',
     primaryLinks: [
       { label: 'About', href: getHomeAnchor('en', 'about') },
       { label: 'Equipment', href: getHomeAnchor('en', 'equipment') },

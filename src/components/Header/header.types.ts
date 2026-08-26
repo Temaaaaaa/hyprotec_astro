@@ -15,8 +15,6 @@ export interface HeaderNavigation {
   openMenuLabel: string;
   closeMenuLabel: string;
   servicesLabel: string;
-  showServicesLabel: string;
-  hideServicesLabel: string;
   primaryLinks: NavigationLink[];
   serviceLinks: NavigationLink[];
 }

@@ -19,10 +19,18 @@
     box-shadow: 0 rem(18) rem(44) rgba(20, 20, 20, 0.16);
   }
 
+  &__media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+  }
+
   &__video {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
     background: #000;
   }
 
