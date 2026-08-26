@@ -108,6 +108,7 @@ const languages: Array<{ code: Locale; label: string; href: string }> = [
           </ul>
         </nav>
 
+        <div class="header__controls">
         <nav class="header__language-select" aria-label={navigation.languageLabel}>
           {languages.map((language) => (
             <a
@@ -140,6 +141,7 @@ const languages: Array<{ code: Locale; label: string; href: string }> = [
             <path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z"></path>
           </svg>
         </button>
+        </div>
       </div>
 
       <button

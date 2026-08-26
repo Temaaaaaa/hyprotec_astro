@@ -263,11 +263,6 @@ $header-menu-breakpoint: 1320.98;
     font-size: rem(14);
     line-height: 1;
 
-    @media (width <= rem($header-menu-breakpoint)) {
-      align-self: flex-start;
-      margin-top: rem(12);
-    }
-
     a {
       position: relative;
       display: inline-flex;
@@ -294,6 +289,21 @@ $header-menu-breakpoint: 1320.98;
         box-shadow: 0 0 0 rem(1) var(--color-accent) inset;
         cursor: default;
       }
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: rem(10);
+
+    @media (width <= rem($header-menu-breakpoint)) {
+      align-self: flex-start;
+      margin-top: rem(12);
+      padding: rem(7);
+      background: var(--color-surface-raised);
+      border: rem(1) solid var(--color-gray-300);
+      border-radius: rem(999);
     }
   }
 
@@ -326,9 +336,7 @@ $header-menu-breakpoint: 1320.98;
     }
 
     @media (width <= rem($header-menu-breakpoint)) {
-      position: absolute;
-      top: rem(16);
-      right: rem(66);
+      position: static;
     }
   }
 
