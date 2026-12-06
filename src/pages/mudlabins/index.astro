@@ -1,0 +1,94 @@
+---
+import RussianPageLayout from '../../layouts/RussianPageLayout.astro';
+import MudLabInsOverview from '../../components/MudLabInsOverview/MudLabInsOverview.astro';
+import MediaGallery from '../../components/MediaGallery/MediaGallery.astro';
+import Contacts from '../../components/Contacts/Contacts.astro';
+import { withBase } from '../../utils/paths';
+
+const seo = {
+  title: 'MudLabIns — лабораторное оборудование | HYPROTEC',
+  description:
+    'MudLabIns — российское лабораторное оборудование для исследования буровых растворов, жидкостей ГРП и тампонажных цементов.',
+};
+
+const hero = {
+  eyebrow: 'Сделано в России',
+  title: 'MudLabIns',
+  subtitle: 'Лабораторное оборудование для буровых и тампонажных растворов',
+  image: withBase('/images/mudlabins/gallery/mudlabins-gallery-35.jpg'),
+  imageAlt: 'Приборы MudLabIns на выставочном стенде',
+};
+
+// [file number, width, height]
+const photos = [
+  ['01', 1680, 1924],
+  ['02', 1680, 1084],
+  ['03', 1680, 1737],
+  ['04', 1680, 828],
+  ['05', 1680, 1266],
+  ['06', 1680, 1493],
+  ['07', 628, 3624],
+  ['08', 1680, 1519],
+  ['09', 1680, 1032],
+  ['10', 1680, 723],
+  ['11', 1680, 1428],
+  ['12', 1680, 743],
+  ['13', 1680, 976],
+  ['14', 1680, 1447],
+  ['15', 1680, 823],
+  ['16', 1680, 1801],
+  ['17', 1680, 733],
+  ['18', 1680, 1019],
+  ['19', 1597, 2695],
+  ['20', 1680, 1593],
+  ['21', 1283, 2427],
+  ['22', 1680, 1416],
+  ['23', 1680, 2418],
+  ['24', 1680, 1551],
+  ['25', 1510, 1372],
+  ['26', 1680, 2552],
+  ['27', 860, 756],
+  ['28', 1680, 1929],
+  ['29', 1680, 2402],
+  ['30', 1680, 2377],
+  ['31', 1680, 840],
+  ['32', 1680, 1342],
+  ['33', 1680, 1260],
+  ['34', 1680, 1260],
+  ['35', 1680, 1260],
+  ['36', 1680, 1260],
+  ['37', 1680, 2717],
+  ['38', 1680, 1857],
+  ['39', 1680, 1927],
+  ['40', 1680, 2105],
+  ['41', 1680, 1944],
+  ['42', 1680, 2061],
+  ['43', 1680, 1382],
+] as const;
+
+const gallery = photos.map(([fileNumber, width, height]) => ({
+  src: withBase(`/images/mudlabins/gallery/mudlabins-gallery-${fileNumber}.jpg`),
+  width,
+  height,
+}));
+
+const galleryLabels = {
+  carousel: 'Фотографии оборудования MudLabIns',
+  previous: 'Предыдущая фотография',
+  next: 'Следующая фотография',
+  open: 'Открыть фотографию на весь экран',
+  close: 'Закрыть полноэкранный просмотр',
+  photo: 'Оборудование MudLabIns — фотография',
+};
+---
+
+<RussianPageLayout route="mudlabins" seo={seo} hero={hero}>
+  <MudLabInsOverview />
+  <MediaGallery
+    id="gallery"
+    title="Фотографии оборудования MudLabIns"
+    labels={galleryLabels}
+    images={gallery}
+  />
+  <Contacts locale="ru" />
+</RussianPageLayout>

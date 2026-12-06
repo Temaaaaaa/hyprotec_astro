@@ -1,6 +1,6 @@
 @use '../../styles/helpers' as *;
 
-.mud-gallery {
+.media-gallery {
   padding-block: fluid(108, 64);
   background: var(--color-surface);
 
@@ -268,7 +268,7 @@
 
 // The shared button reset is loaded after component styles and sets
 // `position: relative`; keep this overlay anchored to the media frame.
-.mud-gallery .mud-gallery__expand {
+.media-gallery .media-gallery__expand {
   position: absolute;
   right: fluid(22, 14);
   left: auto;

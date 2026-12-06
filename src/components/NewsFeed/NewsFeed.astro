@@ -1,0 +1,23 @@
+---
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import './NewsFeed.scss';
+
+interface Props {
+  title: string;
+  /** rss.app embed URL of the HYPROTEC Telegram feed. */
+  embedUrl: string;
+  embedTitle: string;
+}
+
+const { title, embedUrl, embedTitle } = Astro.props;
+---
+
+<section class="news-feed" id="feed" aria-labelledby="news-feed-title">
+  <SectionHeader id="news-feed-title" title={title} />
+
+  <div class="news-feed__inner container">
+    <div class="news-feed__frame">
+      <iframe src={embedUrl} title={embedTitle} loading="lazy"></iframe>
+    </div>
+  </div>
+</section>

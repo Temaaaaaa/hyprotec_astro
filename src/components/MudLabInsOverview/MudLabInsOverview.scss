@@ -1,0 +1,95 @@
+@use '../../styles/helpers' as *;
+
+.mudlabins-overview {
+  padding-block: fluid(108, 64);
+  background: var(--color-surface);
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(rem(260), 0.6fr) minmax(0, 1.4fr);
+    gap: fluid(88, 36);
+    align-items: start;
+    margin-top: fluid(48, 28);
+  }
+
+  &__seal {
+    margin: 0;
+    overflow: hidden;
+    border-radius: fluid(24, 18);
+    background: var(--color-white);
+    box-shadow: 0 rem(20) rem(55) rgba(23, 31, 34, 0.12);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__copy {
+    display: grid;
+    gap: fluid(28, 18);
+    max-width: rem(860);
+    color: var(--color-text);
+    font-size: rem(21);
+    line-height: 1.55;
+
+    p {
+      margin: 0;
+    }
+
+    p:first-child {
+      color: var(--color-dark);
+      font-weight: 500;
+    }
+  }
+
+  &__actions {
+    margin-top: rem(8);
+  }
+
+  &__button {
+    display: inline-flex;
+    min-height: rem(48);
+    padding: rem(14) rem(24);
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    background: var(--color-accent);
+    border-radius: rem(12);
+    font-size: rem(17);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    @include hover {
+      color: var(--color-white);
+      background: color-mix(in oklab, var(--color-accent) 92%, white 8%);
+      transform: translateY(rem(-1));
+      box-shadow: 0 rem(8) rem(20) rgba(0, 0, 0, 0.2);
+    }
+
+    &:focus-visible {
+      outline: rem(2) solid var(--color-accent);
+      outline-offset: rem(4);
+    }
+  }
+
+  @include tablet {
+    &__inner {
+      grid-template-columns: 1fr;
+    }
+
+    &__seal {
+      max-width: rem(360);
+    }
+  }
+
+  @include mobile {
+    &__copy {
+      font-size: fluid(21, 17);
+    }
+  }
+}

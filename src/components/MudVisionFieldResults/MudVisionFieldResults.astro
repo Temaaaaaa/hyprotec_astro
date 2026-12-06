@@ -1,0 +1,80 @@
+---
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import './MudVisionFieldResults.scss';
+
+// Yandex Form: after submission the visitor receives a link to the field-results PDF
+// (served from /files/mudvisionrt-field-results.pdf).
+const formUrl = 'https://forms.yandex.ru/cloud/6a4f7ec450569060b2990ef7';
+---
+
+<section class="field-results" id="field-results" aria-labelledby="field-results-title" data-field-results>
+  <SectionHeader id="field-results-title" title="Результаты полевых работ" />
+
+  <div class="field-results__inner container">
+    <p class="field-results__text">
+      Заполните короткую форму, и после отправки вы получите ссылку на PDF-презентацию с результатами
+      полевых работ.
+    </p>
+    <a
+      class="field-results__button button"
+      href={formUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-field-results-open
+    >
+      Скачать презентацию с результатами полевых работ
+    </a>
+  </div>
+
+  <dialog class="field-results__dialog" aria-labelledby="field-results-dialog-title" data-field-results-dialog>
+    <div class="field-results__dialog-header">
+      <h2 class="field-results__dialog-title" id="field-results-dialog-title">Скачать презентацию</h2>
+      <button class="field-results__close" type="button" aria-label="Закрыть форму" data-field-results-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <iframe
+      class="field-results__frame"
+      title="Форма для получения презентации MudVisionRT"
+      data-src={`${formUrl}?iframe=1`}
+    ></iframe>
+    <p class="field-results__fallback">
+      Если форма не открылась,
+      <a href={formUrl} target="_blank" rel="noopener noreferrer">откройте её в новой вкладке</a>.
+    </p>
+  </dialog>
+</section>
+
+<script>
+  const initFieldResults = () => {
+    document.querySelectorAll<HTMLElement>('[data-field-results]').forEach((section) => {
+      if (section.dataset.ready === 'true') return;
+      const trigger = section.querySelector<HTMLAnchorElement>('[data-field-results-open]');
+      const dialog = section.querySelector<HTMLDialogElement>('[data-field-results-dialog]');
+      const frame = dialog?.querySelector<HTMLIFrameElement>('iframe[data-src]');
+      const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-field-results-close]');
+      if (!trigger || !dialog || typeof dialog.showModal !== 'function') return;
+      section.dataset.ready = 'true';
+
+      const unlock = () => document.documentElement.classList.remove('is-lock');
+
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (frame && !frame.getAttribute('src')) frame.src = frame.dataset.src ?? '';
+        dialog.showModal();
+        document.documentElement.classList.add('is-lock');
+      });
+      closeButton?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        unlock();
+        trigger.focus();
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initFieldResults);
+  initFieldResults();
+</script>

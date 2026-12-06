@@ -1,0 +1,25 @@
+---
+import RussianPageLayout from '../../layouts/RussianPageLayout.astro';
+import NewsFeed from '../../components/NewsFeed/NewsFeed.astro';
+import { withBase } from '../../utils/paths';
+
+const seo = {
+  title: 'Новости | HYPROTEC',
+  description: 'Актуальные публикации из Telegram-канала HYPROTEC.',
+};
+
+const hero = {
+  title: 'Новости',
+  subtitle: 'Актуальные публикации из Telegram-канала HYPROTEC',
+  image: withBase('/images/company/hyprotec-team.jpg'),
+  imageAlt: 'Команда HYPROTEC',
+};
+---
+
+<RussianPageLayout route="news" seo={seo} hero={hero}>
+  <NewsFeed
+    title="Лента публикаций"
+    embedUrl="https://rss.app/embed/v1/carousel/h8oFx6M3wXozDCT0"
+    embedTitle="Лента Telegram-канала HYPROTEC"
+  />
+</RussianPageLayout>
