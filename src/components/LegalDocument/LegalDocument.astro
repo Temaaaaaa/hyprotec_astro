@@ -1,0 +1,18 @@
+---
+import './LegalDocument.scss';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="legal-document" aria-labelledby="legal-document-title">
+  <div class="legal-document__inner container">
+    <h1 class="legal-document__title" id="legal-document-title">{title}</h1>
+    <div class="legal-document__content">
+      <slot />
+    </div>
+  </div>
+</section>

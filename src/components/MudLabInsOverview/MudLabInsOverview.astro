@@ -1,0 +1,38 @@
+---
+import { withBase } from '../../utils/paths';
+import SectionHeader from '../SectionHeader/SectionHeader.astro';
+import { mudLabInsOverviewContent as content } from './mudLabInsOverview.data';
+import './MudLabInsOverview.scss';
+---
+
+<section class="mudlabins-overview" id="overview" aria-labelledby="mudlabins-overview-title">
+  <SectionHeader id="mudlabins-overview-title" title={content.title} />
+
+  <div class="mudlabins-overview__inner container">
+    <figure class="mudlabins-overview__seal">
+      <img
+        src={withBase('/images/mudlabins/mudlabins-seal.jpg')}
+        alt={content.sealAlt}
+        width="520"
+        height="488"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="mudlabins-overview__copy">
+      {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+      <p class="mudlabins-overview__actions">
+        <a
+          class="mudlabins-overview__button button"
+          href={content.catalog.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {content.catalog.label}
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

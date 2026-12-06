@@ -49,13 +49,19 @@ export const siteRoutes = {
       en: 'Drilling Fluid Monitoring System',
     },
   },
+  // MudLabIns, policy and news exist only in Russian (as on the legacy site):
+  // English links lead to the Russian page.
   mudlabins: {
-    path: { ru: '/mudlabins/', en: '/en/mudlabins/' },
+    path: { ru: '/mudlabins/', en: '/mudlabins/' },
     label: { ru: 'MudLabIns — сделано в России', en: 'MudLabIns — made in Russia' },
   },
   policy: {
-    path: { ru: '/policy/', en: '/en/policy/' },
+    path: { ru: '/policy/', en: '/policy/' },
     label: { ru: 'Политика конфиденциальности', en: 'Privacy Policy' },
+  },
+  news: {
+    path: { ru: '/news/', en: '/news/' },
+    label: { ru: 'Новости', en: 'News' },
   },
 } as const satisfies Record<string, RouteDefinition>;
 

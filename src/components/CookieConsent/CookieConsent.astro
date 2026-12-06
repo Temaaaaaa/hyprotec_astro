@@ -1,0 +1,61 @@
+---
+import type { Locale } from '../../i18n/types';
+import { getRoutePath } from '../../config/routes';
+import { analyticsConfig } from '../../config/analytics';
+import './CookieConsent.scss';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'ru' } = Astro.props;
+
+const copy = locale === 'en'
+  ? {
+      label: 'Cookie consent',
+      title: 'We use cookies',
+      description: 'Yandex Metrica analytics cookies are enabled only with your consent.',
+      details: 'Learn more',
+      decline: 'No analytics',
+      accept: 'Accept',
+    }
+  : {
+      label: 'Согласие на использование cookie',
+      title: 'Мы используем cookie',
+      description: 'Аналитические cookie Яндекс.Метрики включаются только с вашего согласия.',
+      details: 'Подробнее',
+      decline: 'Без аналитики',
+      accept: 'Согласен',
+    };
+---
+
+<div
+  class="cookie-consent"
+  role="region"
+  aria-label={copy.label}
+  hidden
+  data-cookie-consent
+  data-metrika-id={analyticsConfig.yandexMetrikaId}
+  data-production-hosts={analyticsConfig.productionHosts.join(',')}
+  transition:persist="cookie-consent"
+>
+  <div class="cookie-consent__inner container">
+    <div class="cookie-consent__text">
+      <strong class="cookie-consent__title">{copy.title}</strong>
+      <p class="cookie-consent__description">
+        {copy.description}
+        <a class="cookie-consent__link link" href={getRoutePath('policy', locale)}>{copy.details}</a>
+      </p>
+    </div>
+    <div class="cookie-consent__actions">
+      <button class="cookie-consent__button" type="button" data-cookie-decline>{copy.decline}</button>
+      <button class="cookie-consent__button cookie-consent__button--primary" type="button" data-cookie-accept>
+        {copy.accept}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import './CookieConsent.client';
+</script>

@@ -1,0 +1,103 @@
+@use '../../styles/helpers' as *;
+
+.cookie-consent {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 9998;
+  padding-block: rem(14);
+  color: #fff;
+  background: var(--color-dark-900);
+  box-shadow: 0 rem(-8) rem(24) rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: rem(16);
+    align-items: center;
+  }
+
+  &__title {
+    @include fluid-text(18, 16);
+
+    display: block;
+    margin-bottom: 0.25em;
+  }
+
+  &__description {
+    @include fluid-text(16, 14);
+
+    margin: 0;
+    opacity: 0.95;
+  }
+
+  &__link {
+    margin-left: 0.3em;
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  &__actions {
+    display: flex;
+    gap: rem(8);
+    justify-content: flex-end;
+  }
+
+  &__button {
+    @include fluid-text(16, 14);
+
+    padding: rem(10) rem(14);
+    color: #fff;
+    background: transparent;
+    border: rem(1) solid rgba(255, 255, 255, 0.25);
+    border-radius: rem(10);
+    cursor: pointer;
+    transition: opacity 0.12s ease, background-color 0.2s ease;
+
+    @include hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    &:focus-visible {
+      outline: rem(2) dashed var(--color-accent);
+      outline-offset: rem(3);
+    }
+
+    &--primary {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+
+      @include hover {
+        background: var(--color-accent);
+        opacity: 0.92;
+      }
+    }
+  }
+
+  @include tablet {
+    &__inner {
+      grid-template-columns: 1fr;
+    }
+
+    &__actions {
+      justify-content: stretch;
+
+      > * {
+        flex: 1;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

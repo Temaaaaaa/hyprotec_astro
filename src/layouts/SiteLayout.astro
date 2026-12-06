@@ -12,6 +12,8 @@ interface Props {
   canonicalPath?: string;
   currentPath?: string;
   languageUrls?: Partial<Record<Locale, string>>;
+  /** Targets of the header RU/EN switch, when they differ from the hreflang alternates. */
+  languageSwitchUrls?: Partial<Record<Locale, string>>;
   headerNavigation?: readonly PageNavigationItem[];
 }
 
@@ -21,6 +23,7 @@ const {
   canonicalPath = Astro.url.pathname,
   currentPath = Astro.url.pathname,
   languageUrls,
+  languageSwitchUrls,
   headerNavigation,
 } = Astro.props;
 
@@ -40,7 +43,7 @@ const resolvedLanguageUrls = languageUrls ?? (route ? getLanguageUrls(route) : u
   <Header
     locale={locale}
     currentPath={currentPath}
-    languageUrls={resolvedLanguageUrls}
+    languageUrls={languageSwitchUrls ?? resolvedLanguageUrls}
     pageNavigation={headerNavigation}
   />
   <main>

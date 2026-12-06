@@ -1,0 +1,31 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import PageHero from '../components/PageHero/PageHero.astro';
+import type { PageHeroContent, PageSeo } from '../types/page';
+import { getRoutePath, type RouteKey } from '../config/routes';
+
+/**
+ * Shell for pages that exist only in Russian (MudLabIns, policy, news).
+ * hreflang advertises only the Russian URL; the header EN switch leads to the English home page.
+ */
+interface Props {
+  route: RouteKey;
+  seo: PageSeo;
+  hero?: PageHeroContent;
+}
+
+const { route, seo, hero } = Astro.props;
+const currentPath = getRoutePath(route, 'ru');
+---
+
+<SiteLayout
+  locale="ru"
+  seo={seo}
+  canonicalPath={currentPath}
+  currentPath={currentPath}
+  languageUrls={{ ru: currentPath }}
+  languageSwitchUrls={{ ru: currentPath, en: getRoutePath('home', 'en') }}
+>
+  {hero && <PageHero content={hero} />}
+  <slot />
+</SiteLayout>

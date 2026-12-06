@@ -1,4 +1,4 @@
-const initMudGallery = (gallery: HTMLElement) => {
+const initMediaGallery = (gallery: HTMLElement) => {
   if (gallery.dataset.galleryReady === 'true') return;
 
   const stage = gallery.querySelector<HTMLElement>('[data-gallery-stage]');
@@ -99,8 +99,8 @@ const initMudGallery = (gallery: HTMLElement) => {
   show(0, 'auto');
 };
 
-const initMudGalleries = () =>
-  document.querySelectorAll<HTMLElement>('[data-mud-gallery]').forEach(initMudGallery);
+const initMediaGalleries = () =>
+  document.querySelectorAll<HTMLElement>('[data-media-gallery]').forEach(initMediaGallery);
 
-document.addEventListener('astro:page-load', initMudGalleries);
-initMudGalleries();
+document.addEventListener('astro:page-load', initMediaGalleries);
+initMediaGalleries();
